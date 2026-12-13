@@ -107,6 +107,7 @@
     });
     if (first) {
       first.focus();
+      say("Заповніть поля із зірочкою, і кнопка спрацює.");
       return false;
     }
     return true;

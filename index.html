@@ -128,7 +128,7 @@
       <a href="#tsiny">Ціни</a>
       <a class="nav__opt" href="vprovadzhennia.html">Впровадження</a>
       <a class="nav__opt" href="#pro-mene">Про мене</a>
-      <a class="btn btn--ghost btn--sm" href="bryf.html">Описати задачу</a>
+      <a class="btn btn--ghost btn--sm" href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Забронювати час</a>
     </nav>
   </div>
 </header>
@@ -142,22 +142,15 @@
         <h1><span class="w" style="--i:0">Скільки</span> <span class="w" style="--i:1">з</span> <span class="w" style="--i:2">вашого</span> <span class="w" style="--i:3">складу</span> <span class="w" style="--i:4">реально</span> <span class="w" style="--i:5">продати</span> <span class="w" style="--i:6">цього</span> <span class="w" style="--i:7">місяця?</span></h1>
         <p class="hero__lead">Роблю аудит продажів, складу й реклами для українських брендів одягу та інтернет-магазинів. За 5 робочих днів ви знаєте, що розпродати, що дозамовити і скільки вкладати в рекламу.</p>
         <div class="hero__act">
-          <a class="btn btn--sky" href="bryf.html">Описати задачу</a>
-          <a class="link-plain" href="#tsiny">Подивитися ціни</a>
+          <a class="btn btn--sky" href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Забронювати час</a>
+          <a class="link-plain" href="bryf.html">Описати задачу письмово</a>
         </div>
       </div>
       <div class="calc__view">
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="scene" id="scene">
-          <div class="floor"></div>
-          <div class="rowlabs" id="rowlabs"></div>
-          <div class="board3d" id="board"></div>
-        </div>
-      </div>
+      <div class="stage" id="stage" aria-hidden="true"><canvas class="orb" id="orb"></canvas></div>
       <ul class="legend">
-        <li><span class="lg lg--sell"></span>Треба продати цього місяця</li>
-        <li><span class="lg lg--rest"></span>Лишиться</li>
-        <li><span class="lg lg--slow"></span>Майже не продається</li>
+        <li><span class="lg lg--dir"></span>Напрями аудиту</li>
+        <li><span class="lg lg--sys"></span>Ваші системи</li>
       </ul>
     </div>
     </div>
@@ -369,7 +362,10 @@
       </li>
     </ul>
     <p class="note">Оплата 50% перед стартом і 50% після звіту, у гривнях за курсом НБУ на день рахунку. Супровід оплачується наперед за місяць.</p>
-    <a class="btn btn--sky" href="bryf.html">Описати задачу</a>
+    <div class="act">
+      <a class="btn btn--sky" href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Забронювати час</a>
+      <a class="link-plain" href="bryf.html">Описати задачу письмово</a>
+    </div>
   </div>
 </section>
 
@@ -449,7 +445,10 @@
     <div class="final__in">
       <h2 id="final-h">Опишіть задачу, і я скажу, чи потрібен вам аудит</h2>
       <p>Відповім письмово протягом робочого дня: з чого почав би, скільки це займе й коштуватиме.</p>
-      <a class="btn btn--sky" href="bryf.html">Описати задачу</a>
+      <div class="final__act">
+        <a class="btn btn--sky" href="bryf.html">Описати задачу</a>
+        <a class="link-plain" href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Або забронювати час розмови</a>
+      </div>
     </div>
   </div>
 </section>
@@ -467,12 +466,14 @@
         <li><a href="vprovadzhennia.html">Впровадження</a></li>
         <li><a href="#pro-mene">Про мене</a></li>
         <li><a href="bryf.html">Описати задачу</a></li>
+        <li><a href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Забронювати час</a></li>
       </ul>
     </nav>
   </div>
 </footer>
 
 <script src="config.js"></script>
+<script src="orb.js"></script>
 <script src="app.js"></script>
 <script src="fx.js"></script>
 </body>
