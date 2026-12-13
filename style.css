@@ -470,12 +470,13 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 .pl .f { left: 0; bottom: 0; width: 100%; height: var(--h); transform-origin: 50% 100%; transform: rotateX(-90deg); }
 .pl .s { top: 0; right: 0; width: var(--h); height: 100%; transform-origin: 100% 50%; transform: rotateY(90deg); }
 
-.pl--sell { --h: calc(var(--u) * 2.35 * var(--k)); }
+.pl--sell { --h: calc(var(--u) * 2.35 * var(--k) * var(--bump, 1)); }
 .pl--sell .t { background: #D6EDFF; box-shadow: 0 0 calc(var(--u) * .9) rgba(169, 214, 245, .7); }
 .pl--sell .f { background: #86BEE9; }
 .pl--sell .s { background: #5E98CB; }
 
-.pl--rest { --h: calc(var(--u) * .95 * var(--k)); }
+.pl--rest { --h: calc(var(--u) * .95 * var(--k) * var(--bump, 1)); }
+.pl.is-bump { --bump: 1.3; }
 .pl--rest .t { background: rgba(247, 238, 241, .2); border-color: rgba(255, 255, 255, .45); }
 .pl--rest .f { background: rgba(247, 238, 241, .13); }
 .pl--rest .s { background: rgba(247, 238, 241, .07); }
@@ -677,8 +678,6 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
   .impl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 6vw, 96px); }
   .impl > div { padding: 30px 0 40px; }
 }
-.systems { max-width: none; padding-top: 30px; border-top: 1px solid var(--stroke-hi); color: var(--muted); }
-.systems__label { font-weight: 600; color: var(--text); }
 .page__lead + .page__lead { margin-top: 12px; }
 
 /* Ціни */
@@ -843,6 +842,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 
 /* Фінал */
 .final__in {
+  isolation: isolate;
   padding: clamp(32px, 6vw, 88px);
   border-color: var(--stroke-hi);
   background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03));
@@ -959,3 +959,116 @@ textarea.in { min-height: 140px; resize: vertical; }
   .bg i { animation: none; }
   .btn { transition: none; }
 }
+
+/* ---------- Другий шар руху ---------- */
+
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Смуга прокрутки сторінки */
+.progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 45;
+  height: 2px;
+  background: var(--sky);
+  transform: scaleX(var(--sp, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* Заголовки секцій з'являються по слову */
+.hw { display: inline-block; }
+.m-words.m-out .hw { opacity: 0; transform: translateY(.4em); filter: blur(8px); }
+.m-words.m-go .hw {
+  --wd: calc(var(--md, 0ms) + var(--i) * 45ms);
+  transition: opacity .5s ease var(--wd), filter .6s ease var(--wd), transform var(--soft-d) var(--spring-soft) var(--wd);
+}
+
+/* Аркуш звіту розгортається з нахилу */
+.sheet { transform-origin: 50% 0; }
+.sheet.m-self.m-out { transform: perspective(1400px) translateY(36px) rotateX(16deg); }
+.sheet.m-self.m-go { transition-duration: .6s, 1.1s; }
+
+/* Світло під курсором на панелях */
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(380px circle at var(--sx, 50%) var(--sy, 0%), rgba(169, 214, 245, .13), transparent 60%);
+  opacity: 0;
+  transition: opacity .4s;
+  pointer-events: none;
+}
+.spot:hover::after { opacity: 1; }
+
+/* Відблиск на головній кнопці */
+.btn--sky { overflow: hidden; }
+.btn--sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+/* Рядки відгукуються на курсор */
+.duo h3, .impl dt { transition: color .3s, transform var(--soft-d) var(--spring-soft); }
+.duo > div::before, .impl > div::before { transition: background-color .3s; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--sky:hover::before { transform: translateX(120%); transition: transform .8s var(--ease); }
+  .duo > div:hover h3, .impl > div:hover dt { color: var(--sky-hi); transform: translateX(8px); }
+  .duo > div:hover::before, .impl > div:hover::before { background-color: rgba(169, 214, 245, .75); }
+}
+
+/* Стрічка систем */
+.ticker { margin-top: clamp(32px, 4vw, 56px); padding-top: 30px; border-top: 1px solid var(--stroke-hi); }
+.ticker__label { margin-bottom: 20px; font-size: .95rem; color: var(--muted); }
+.ticker ul { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 0; padding: 0; list-style: none; }
+.ticker li {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  font-family: var(--font-d);
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.ticker li::after { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--sky); }
+.ticker.is-run .ticker__view {
+  overflow: hidden;
+  margin-inline: calc(var(--pad) * -1);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.ticker.is-run .ticker__track { display: flex; width: max-content; animation: ticker 42s linear infinite; }
+.ticker.is-run ul { flex-wrap: nowrap; gap: 0 36px; padding-right: 36px; }
+.ticker.is-run:hover .ticker__track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Відповідь на питання підіймається */
+  .faq details[open] p { animation: fade-up .6s var(--spring-soft) both; }
+
+  /* Промінь по рамці фінального блоку */
+  .final__in::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--ang), transparent 0 76%, rgba(169, 214, 245, .95) 88%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: beam 7s linear infinite;
+    pointer-events: none;
+  }
+}
+@keyframes beam { to { --ang: 360deg; } }

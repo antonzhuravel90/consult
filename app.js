@@ -297,5 +297,18 @@
       if (!document.hidden && visible) start();
     });
     start();
+
+    /* Раз на кілька секунд по складу проходить хвиля: стовпчики на мить підростають */
+    var wave = function () {
+      if (!visible || document.hidden) return;
+      cells.forEach(function (p, i) {
+        var delay = ((i % COLS) + Math.floor(i / COLS) * 1.5) * 38;
+        setTimeout(function () {
+          p.classList.add("is-bump");
+          setTimeout(function () { p.classList.remove("is-bump"); }, 300);
+        }, delay);
+      });
+    };
+    setTimeout(function () { wave(); setInterval(wave, 9000); }, 4800);
   }
 })();
