@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0407">
+<title>Аудит, автоматизація і CRM для брендів одягу та інтернет-магазинів — Антон Журавель</title>
+<meta name="description" content="Аудит продажів, складу й реклами за 5 робочих днів. Автоматизація процесів, налаштування CRM і телефонії, Telegram-боти, сайти, аналітика. Від 250 €.">
+<link rel="canonical" href="https://antonzhuravel90.github.io/consult/">
+<meta property="og:title" content="Аудит, автоматизація і CRM для брендів одягу та інтернет-магазинів — Антон Журавель">
+<meta property="og:description" content="Аудит продажів, складу й реклами за 5 робочих днів. Автоматизація процесів, налаштування CRM і телефонії, Telegram-боти, сайти, аналітика. Від 250 €.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://antonzhuravel90.github.io/consult/">
+<meta property="og:image" content="https://antonzhuravel90.github.io/consult/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0407'/%3E%3Crect x='4' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='22.5' y='13.5' width='5' height='5' rx='1' fill='none' stroke='%23F8ECEF' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">До змісту</a>
+
+<header class="site-header">
+  <div class="container header__in">
+    <a class="brand" href="index.html">Антон Журавель</a>
+    <nav class="nav" aria-label="Основна навігація">
+      <a class="nav__opt" href="#perevirka">Що перевіряю</a>
+      <a class="nav__opt" href="#posluhy">Послуги</a>
+      <a class="nav__opt" href="#pryklad">Приклад звіту</a>
+      <a href="#tsiny">Ціни</a>
+      <a class="nav__opt" href="#pro-mene">Про мене</a>
+      <a class="btn btn--ghost btn--sm" href="bryf.html">Описати задачу</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="band hero">
+  <div class="container">
+    <div class="hero__top">
+      <div class="hero__text">
+        <h1>Скільки з вашого складу реально продати цього місяця?</h1>
+        <p class="hero__lead">Роблю аудит продажів, складу й реклами для українських брендів одягу та інтернет-магазинів. За 5 робочих днів ви знаєте, що розпродати, що дозамовити і скільки вкладати в рекламу.</p>
+        <div class="hero__act">
+          <a class="btn btn--sky" href="bryf.html">Описати задачу</a>
+          <a class="link-plain" href="#tsiny">Подивитися ціни</a>
+        </div>
+      </div>
+      <div class="calc__view">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="scene" id="scene">
+          <div class="floor"></div>
+          <div class="rowlabs" id="rowlabs"></div>
+          <div class="board3d" id="board"></div>
+        </div>
+      </div>
+      <ul class="legend">
+        <li><span class="lg lg--sell"></span>Треба продати цього місяця</li>
+        <li><span class="lg lg--rest"></span>Лишиться</li>
+        <li><span class="lg lg--slow"></span>Майже не продається</li>
+      </ul>
+    </div>
+    </div>
+
+    <section class="calc" aria-labelledby="calc-h">
+      <div class="calc__fields">
+        <h2 class="calc__title" id="calc-h">Порахуйте на своїх числах</h2>
+        <div class="field">
+          <label for="c-stock">Товар на складі за цінами продажу</label>
+          <output id="o-stock" for="c-stock" aria-live="off">3 000 000 грн</output>
+          <input type="range" id="c-stock" min="200000" max="20000000" step="100000" value="3000000" aria-valuetext="3 000 000 гривень">
+        </div>
+        <div class="field">
+          <label for="c-plan">План продажів на місяць</label>
+          <output id="o-plan" for="c-plan" aria-live="off">1 200 000 грн</output>
+          <input type="range" id="c-plan" min="100000" max="10000000" step="50000" value="1200000" aria-valuetext="1 200 000 гривень на місяць">
+        </div>
+        <div class="field">
+          <label for="c-slow">Частка товару, що майже не продається</label>
+          <output id="o-slow" for="c-slow" aria-live="off">40 %</output>
+          <input type="range" id="c-slow" min="0" max="90" step="5" value="40" aria-valuetext="40 відсотків">
+        </div>
+      </div>
+
+      <div class="calc__res">
+        <div aria-hidden="true">
+          <div class="res__num"><span id="res-num"></span><span class="res__unit" id="res-unit"></span></div>
+          <p class="res__text" id="res-text"></p>
+        </div>
+        <div class="vh" id="res-live" aria-live="polite"></div>
+        <p class="res__note">Це проста арифметика без сезонності й маржі. В аудиті рахую по кожній моделі й розміру.</p>
+        <a class="btn btn--line" id="calc-add" href="bryf.html">Додати розрахунок до опису задачі</a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="when-h">
+  <div class="container">
+    <h2 id="when-h">Аудит потрібен, коли числа є, а рішення немає</h2>
+    <div class="duo">
+      <div>
+        <h3>План продажів не прив'язаний до складу.</h3>
+        <p>Ціль поставили від бажаної суми, а не від того, які моделі й розміри є в наявності.</p>
+      </div>
+      <div>
+        <h3>Гроші застрягли в товарі.</h3>
+        <p>Закупівля вже оплачена, модель не пішла, а знижку ставлять на око.</p>
+      </div>
+      <div>
+        <h3>Реклама дає заявки, але неясно, чи прибуток.</h3>
+        <p>Вартість повідомлення видно, вартість замовлення по кожній моделі ніхто не рахує.</p>
+      </div>
+      <div>
+        <h3>Хіти закінчуються раніше, ніж приїжджає нова партія.</h3>
+        <p>На сайті лишаються крайні розміри, а покупці шукають M.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="perevirka" aria-labelledby="check-h">
+  <div class="container">
+    <h2 id="check-h">Що перевіряю і що ви отримуєте</h2>
+    <table class="tbl">
+      <thead>
+        <tr><th scope="col">Напрям</th><th scope="col">Що перевіряю</th><th scope="col">Що отримуєте</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Продажі</th>
+          <td data-label="Що перевіряю">Виручку й замовлення по місяцях, моделях і каналах за 12–24 місяці</td>
+          <td data-label="Що отримуєте">Причину просідання: замовлення, середній чек, модель чи канал</td>
+        </tr>
+        <tr>
+          <th scope="row">Товар і залишки</th>
+          <td data-label="Що перевіряю">Виручку, маржу й швидкість продажу кожної моделі, розмірні ряди</td>
+          <td data-label="Що отримуєте">Список «розпродати, дозамовити, не замовляти» і план продажів на 3 місяці</td>
+        </tr>
+        <tr>
+          <th scope="row">Реклама</th>
+          <td data-label="Що перевіряю">Кабінети, креативи, витрати проти фактичних замовлень</td>
+          <td data-label="Що отримуєте">Вартість замовлення по моделях і межу, на якій рекламу варто зупиняти</td>
+        </tr>
+        <tr>
+          <th scope="row">Клієнти</th>
+          <td data-label="Що перевіряю">10 коротких дзвінків покупцям і розмову з менеджером</td>
+          <td data-label="Що отримуєте">Причини купити, не купити й не повернутися</td>
+        </tr>
+        <tr>
+          <th scope="row">Органіка</th>
+          <td data-label="Що перевіряю">Дописи, відео й колаборації, які вже спрацювали</td>
+          <td data-label="Що отримуєте">Що повторити без великого бюджету</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Доступи потрібні лише на перегляд. У ваших системах і рекламних кабінетах нічого не змінюю.</p>
+  </div>
+</section>
+
+<section class="band" id="pryklad" aria-labelledby="ex-h">
+  <div class="container">
+    <h2 class="h2--tight" id="ex-h">Так виглядає рішення по кожній моделі</h2>
+    <p class="lede">Фрагмент звіту. Бренд і числа вигадані, щоб показати формат.</p>
+    <div class="sheet">
+    <table class="tbl tbl--report">
+      <thead>
+        <tr>
+          <th scope="col">Модель</th>
+          <th scope="col">Залишок за розмірами
+            <div class="sizes__labels" aria-hidden="true"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+          </th>
+          <th scope="col">Продано за 90 днів</th>
+          <th scope="col">Вистачить на</th>
+          <th scope="col">Рішення</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Худі базове, чорне</th>
+          <td data-label="Залишок за розмірами">
+            <div class="sizes__labels" aria-hidden="true"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <span class="vh">XS 0, S 2, M 1, L 0, XL 4</span>
+            <div class="sizes" aria-hidden="true"><span class="sz sz--zero">0</span><span class="sz sz--has">2</span><span class="sz sz--has">1</span><span class="sz sz--zero">0</span><span class="sz sz--has">4</span></div>
+          </td>
+          <td data-label="Продано за 90 днів">146</td>
+          <td data-label="Вистачить на">4 дні</td>
+          <td data-label="Рішення"><strong>Дозамовити</strong> S, M і L. До приходу партії не рекламувати</td>
+        </tr>
+        <tr>
+          <th scope="row">Джогери сірі</th>
+          <td data-label="Залишок за розмірами">
+            <div class="sizes__labels" aria-hidden="true"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <span class="vh">XS 14, S 22, M 25, L 19, XL 9</span>
+            <div class="sizes" aria-hidden="true"><span class="sz sz--has">14</span><span class="sz sz--has">22</span><span class="sz sz--has">25</span><span class="sz sz--has">19</span><span class="sz sz--has">9</span></div>
+          </td>
+          <td data-label="Продано за 90 днів">97</td>
+          <td data-label="Вистачить на">83 дні</td>
+          <td data-label="Рішення"><strong>Тримати ціну.</strong> Нову партію не замовляти до лютого</td>
+        </tr>
+        <tr>
+          <th scope="row">Пуховик короткий</th>
+          <td data-label="Залишок за розмірами">
+            <div class="sizes__labels" aria-hidden="true"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <span class="vh">XS 6, S 9, M 11, L 8, XL 5</span>
+            <div class="sizes" aria-hidden="true"><span class="sz sz--has">6</span><span class="sz sz--has">9</span><span class="sz sz--has">11</span><span class="sz sz--has">8</span><span class="sz sz--has">5</span></div>
+          </td>
+          <td data-label="Продано за 90 днів">12</td>
+          <td data-label="Вистачить на">293 дні</td>
+          <td data-label="Рішення"><strong>Розпродати</strong> до кінця сезону, знижка двома кроками</td>
+        </tr>
+        <tr>
+          <th scope="row">Футболка «Літо»</th>
+          <td data-label="Залишок за розмірами">
+            <div class="sizes__labels" aria-hidden="true"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+            <span class="vh">XS 0, S 0, M 1, L 0, XL 7</span>
+            <div class="sizes" aria-hidden="true"><span class="sz sz--zero">0</span><span class="sz sz--zero">0</span><span class="sz sz--has">1</span><span class="sz sz--zero">0</span><span class="sz sz--has">7</span></div>
+          </td>
+          <td data-label="Продано за 90 днів">9</td>
+          <td data-label="Вистачить на">80 днів</td>
+          <td data-label="Рішення"><strong>Не повторювати.</strong> Залишок XL додати в набір</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="posluhy" aria-labelledby="svc-h">
+  <div class="container">
+    <h2 class="h2--tight" id="svc-h">Що впроваджую після аудиту або окремо від нього</h2>
+    <p class="lede">Працюю швидко: строк і ціну називаю до старту.</p>
+    <ul class="svcs">
+      <li class="svc">
+        <div class="ico ico--auto" aria-hidden="true"><div class="ico__s"><i></i><i></i><i></i></div></div>
+        <h3>Оптимізація й автоматизація процесів</h3>
+        <p>Прибираю ручну роботу в замовленнях, складі та звітності: сценарії в n8n і Make, обмін даними між системами, сповіщення команді.</p>
+      </li>
+      <li class="svc">
+        <div class="ico ico--crm" aria-hidden="true"><div class="ico__s"><i></i><i></i><i></i></div></div>
+        <h3>Налаштування CRM</h3>
+        <p>KeyCRM, SalesDrive, KeepinCRM, Sitniks та інші українські CRM, а також Odoo. Воронки, статуси, обмін із сайтом, складом і доставкою.</p>
+      </li>
+      <li class="svc">
+        <div class="ico ico--tel" aria-hidden="true"><div class="ico__s"><i></i><i></i><i></i></div></div>
+        <h3>Телефонія</h3>
+        <p>Binotel, Ringostat або інша на ваш запит. Підключаю до CRM, налаштовую запис розмов і звіти по дзвінках.</p>
+      </li>
+      <li class="svc">
+        <div class="ico ico--tg" aria-hidden="true"><div class="ico__s"><i></i><i></i></div></div>
+        <h3>Telegram-боти</h3>
+        <p>Боти для замовлень, сповіщень команді та щоденних звітів власнику.</p>
+      </li>
+      <li class="svc">
+        <div class="ico ico--web" aria-hidden="true"><div class="ico__s"><i></i><i></i></div></div>
+        <h3>Сайти й мобільні застосунки</h3>
+        <p>Розробка сайтів, мобільних версій і застосунків під задачу бізнесу.</p>
+      </li>
+      <li class="svc">
+        <div class="ico ico--bi" aria-hidden="true"><div class="ico__s"><span class="pl pl--sell" style="--k:.45"><i class="t"></i><i class="f"></i><i class="s"></i></span><span class="pl pl--sell" style="--k:.75"><i class="t"></i><i class="f"></i><i class="s"></i></span><span class="pl pl--sell" style="--k:1.05"><i class="t"></i><i class="f"></i><i class="s"></i></span><span class="pl pl--sell" style="--k:1.4"><i class="t"></i><i class="f"></i><i class="s"></i></span></div></div>
+        <h3>Аналітика</h3>
+        <p>Налаштування вебаналітики й UTM-міток, панелі в Power BI або Looker Studio.</p>
+      </li>
+    </ul>
+    <h3 class="ring__title" id="ring-h">Системи, з якими працюю</h3>
+    <div class="ring" style="--n:14">
+      <ul aria-labelledby="ring-h">
+        <li style="--i:0">KeyCRM</li>
+        <li style="--i:1">SalesDrive</li>
+        <li style="--i:2">KeepinCRM</li>
+        <li style="--i:3">Sitniks</li>
+        <li style="--i:4">Odoo</li>
+        <li style="--i:5">Binotel</li>
+        <li style="--i:6">Ringostat</li>
+        <li style="--i:7">Telegram</li>
+        <li style="--i:8">Shopify</li>
+        <li style="--i:9">1С</li>
+        <li style="--i:10">n8n</li>
+        <li style="--i:11">Make</li>
+        <li style="--i:12">Power BI</li>
+        <li style="--i:13">Looker Studio</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tsiny" aria-labelledby="price-h">
+  <div class="container">
+    <h2 id="price-h">Ціна відома до старту</h2>
+    <ul class="prices">
+      <li class="price">
+        <div class="price__main">
+          <h3>Аудит одного напряму</h3>
+          <p>Продажі, товар і залишки, план продажів від складу. Якщо потім замовите повний аудит, 250&nbsp;€ зараховуються в його вартість.</p>
+        </div>
+        <p class="price__term">2–3 робочі дні</p>
+        <p class="price__sum">250&nbsp;€</p>
+      </li>
+      <li class="price price--main">
+        <div class="price__main">
+          <h3>Повний аудит</h3>
+          <p>Усі п'ять напрямів, звіт на 8–12 сторінок, розбір наживо на 45 хвилин і три кроки на перший тиждень.</p>
+        </div>
+        <p class="price__term">5 робочих днів</p>
+        <p class="price__sum">500&nbsp;€</p>
+      </li>
+      <li class="price">
+        <div class="price__main">
+          <h3>Впровадження</h3>
+          <p>Щоденний звіт і панель із продажами та залишками, обмін між обліком, CRM, сайтом і доставкою. Якщо замовите протягом 30 днів після звіту, вартість аудиту зараховується.</p>
+        </div>
+        <p class="price__term">3–6 тижнів</p>
+        <p class="price__sum">від 1&nbsp;800&nbsp;€</p>
+      </li>
+      <li class="price">
+        <div class="price__main">
+          <h3>Супровід</h3>
+          <p>Стежу, щоб звіти й обмін даними працювали, і розвиваю їх разом із бізнесом.</p>
+        </div>
+        <p class="price__term">4 або 10 годин доопрацювань</p>
+        <p class="price__sum">300 або 600&nbsp;€ <span class="price__unit">на місяць</span></p>
+      </li>
+    </ul>
+    <p class="note">Оплата 50% перед стартом і 50% після звіту, у гривнях за курсом НБУ на день рахунку. Супровід оплачується наперед за місяць.</p>
+    <p class="note">Автоматизація, CRM, телефонія, розробка й аналітика: строк і ціну називаю після опису задачі, до старту.</p>
+    <a class="btn btn--sky" href="bryf.html">Описати задачу</a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="days-h">
+  <div class="container">
+    <h2 id="days-h">П'ять робочих днів від доступів до рішень</h2>
+    <ol class="steps">
+      <li>
+        <h3>День 1</h3>
+        <p>Збираю дані й говорю з власником. Від вас потрібна одна година.</p>
+      </li>
+      <li>
+        <h3>Дні 2–3</h3>
+        <p>Рахую продажі, залишки й рекламу, звіряю числа між системами.</p>
+      </li>
+      <li>
+        <h3>День 4</h3>
+        <p>Дзвоню покупцям, говорю з менеджером і таргетологом, по 30 хвилин із кожним.</p>
+      </li>
+      <li>
+        <h3>День 5</h3>
+        <p>Віддаю звіт і розбираю його з вами наживо.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="pro-mene" aria-labelledby="about-h">
+  <div class="container">
+    <h2 id="about-h">Сам відповідаю за продажі й склад, тому рахую те, що впливає на рішення</h2>
+    <div class="about">
+      <div class="about__text">
+        <p>Я Антон Журавель, операційний директор мережі магазинів одягу з онлайн-продажами. 15 років працюю в банкінгу, <span style="white-space:nowrap">e-commerce</span> і роздробі.</p>
+        <p>Аудит роблю сам від першого дня до розбору й не передаю його молодшим спеціалістам.</p>
+        <p>Працюю з Shopify, KeyCRM, 1С, SQL, Power BI, Looker Studio, n8n і Make. Читаю лекції з цифрового маркетингу в Чернівецькому національному університеті.</p>
+      </div>
+      <dl class="xp">
+        <div><dt>З 2025</dt><dd>Операційний директор мережі магазинів одягу: управлінська звітність, інтеграція обліку, CRM і сайту, NPS, бонусна програма</dd></div>
+        <div><dt>2022–2025</dt><dd>Керівник онлайн-магазину: команда, процеси, UTM-аналітика</dd></div>
+        <div><dt>2019–2022</dt><dd>Керівник онлайн-проєктів двох брендів картин: від виробництва до доставки</dd></div>
+        <div><dt>2014–2019</dt><dd>Керівник банківського контакт-центру на 130 операторів</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="faq-h">
+  <div class="container">
+    <h2 id="faq-h">Питання перед стартом</h2>
+    <div class="faq">
+      <details>
+        <summary>Що потрібно від мене?</summary>
+        <p>Доступ на перегляд до обліку або CRM чи експорт замовлень, товарів і залишків за 12–24 місяці. Собівартість окремою таблицею, якщо її немає в системі. Для повного аудиту ще доступ на перегляд до рекламних кабінетів.</p>
+      </details>
+      <details>
+        <summary>Усе ведемо в таблицях. Це підійде?</summary>
+        <p>Так, якщо в них є дати, моделі, кількість і суми. Якщо даних не вистачить для висновку, скажу про це до оплати.</p>
+      </details>
+      <details>
+        <summary>Чи побачить хтось наші числа?</summary>
+        <p>Ні. Працюю з даними сам, за потреби підписуємо угоду про нерозголошення. Доступ ви можете забрати будь-коли.</p>
+      </details>
+      <details>
+        <summary>Чи можна без дзвінків?</summary>
+        <p>Так. Задачу, питання й пропозицію узгоджуємо письмово. Розбір звіту можу записати на відео.</p>
+      </details>
+      <details>
+        <summary>Що ви не робите?</summary>
+        <p>Не налаштовую рекламу замість таргетолога і не пишу посадових інструкцій, які ніхто не відкриває.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band final" aria-labelledby="final-h">
+  <div class="container">
+    <div class="final__in">
+      <div class="final__art" id="final-art" aria-hidden="true"></div>
+      <h2 id="final-h">Опишіть задачу, і я скажу, чи потрібен вам аудит</h2>
+      <p>Відповім письмово протягом робочого дня: з чого почав би, скільки це займе й коштуватиме.</p>
+      <a class="btn btn--sky" href="bryf.html">Описати задачу</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__in">
+    <p>© 2026 Антон Журавель</p>
+    <nav aria-label="Навігація в підвалі">
+      <ul>
+        <li><a href="#perevirka">Що перевіряю</a></li>
+        <li><a href="#posluhy">Послуги</a></li>
+        <li><a href="#pryklad">Приклад звіту</a></li>
+        <li><a href="#tsiny">Ціни</a></li>
+        <li><a href="#pro-mene">Про мене</a></li>
+        <li><a href="bryf.html">Описати задачу</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>

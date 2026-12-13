@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0407">
+<title>Описати задачу — Антон Журавель</title>
+<link rel="canonical" href="https://antonzhuravel90.github.io/consult/bryf.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0407'/%3E%3Crect x='4' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='22.5' y='13.5' width='5' height='5' rx='1' fill='none' stroke='%23F8ECEF' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">До змісту</a>
+
+<header class="site-header">
+  <div class="container header__in">
+    <a class="brand" href="index.html">Антон Журавель</a>
+    <nav class="nav" aria-label="Основна навігація">
+      <a class="nav__opt" href="index.html#perevirka">Що перевіряю</a>
+      <a class="nav__opt" href="index.html#posluhy">Послуги</a>
+      <a class="nav__opt" href="index.html#pryklad">Приклад звіту</a>
+      <a href="index.html#tsiny">Ціни</a>
+      <a class="nav__opt" href="index.html#pro-mene">Про мене</a>
+      <a class="btn btn--ghost btn--sm" href="bryf.html" aria-current="page">Описати задачу</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="band page">
+  <div class="container">
+    <h1 class="h1--sm">Опишіть задачу за дві хвилини</h1>
+    <p class="page__lead">З відповідей складеться повідомлення, яке ви самі надішлете мені в Telegram. Сайт нічого не зберігає і не передає.</p>
+
+    <div class="bryf">
+      <div class="bryf__form">
+        <noscript><p class="status">Щоб скласти повідомлення, увімкніть JavaScript.</p></noscript>
+        <p class="req-note">Поля із зірочкою обов'язкові.</p>
+        <form id="form" novalidate>
+          <div class="fld">
+            <label for="f-brand">Бренд або сайт <span aria-hidden="true">*</span></label>
+            <input class="in" type="text" id="f-brand" name="brand" autocomplete="organization" required aria-required="true">
+            <p class="err" id="f-brand-err" hidden></p>
+          </div>
+
+          <div class="fld">
+            <label for="f-name">Як до вас звертатися</label>
+            <input class="in" type="text" id="f-name" name="name" autocomplete="name">
+          </div>
+
+          <fieldset class="fset">
+            <legend>Де ведете замовлення й залишки</legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="system" value="Shopify">Shopify</label>
+              <label class="opt"><input type="checkbox" name="system" value="KeyCRM">KeyCRM</label>
+              <label class="opt"><input type="checkbox" name="system" value="1С або BAS">1С або BAS</label>
+              <label class="opt"><input type="checkbox" name="system" value="Таблиці">Таблиці</label>
+              <label class="opt"><input type="checkbox" name="system" value="Інше">Інше</label>
+            </div>
+          </fieldset>
+
+          <div class="fld">
+            <label for="f-orders">Замовлень на місяць, приблизно</label>
+            <input class="in" type="number" id="f-orders" name="orders" min="0" step="1" inputmode="numeric">
+          </div>
+
+          <div class="fld">
+            <label for="f-task">Що хочете вирішити <span aria-hidden="true">*</span></label>
+            <p class="hint" id="f-task-hint">Наприклад: продажі падають третій місяць, а склад повний</p>
+            <textarea class="in" id="f-task" name="task" rows="5" required aria-required="true" aria-describedby="f-task-hint"></textarea>
+            <p class="err" id="f-task-err" hidden></p>
+          </div>
+
+          <fieldset class="fset">
+            <legend>Що цікавить</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="interest" value="Аудит одного напряму">Аудит одного напряму (250&nbsp;€)</label>
+              <label class="opt"><input type="radio" name="interest" value="Повний аудит">Повний аудит (500&nbsp;€)</label>
+              <label class="opt"><input type="radio" name="interest" value="Автоматизація процесів">Автоматизація процесів</label>
+              <label class="opt"><input type="radio" name="interest" value="CRM або телефонія">CRM або телефонія</label>
+              <label class="opt"><input type="radio" name="interest" value="Сайт, бот або застосунок">Сайт, бот або застосунок</label>
+              <label class="opt"><input type="radio" name="interest" value="Аналітика">Аналітика</label>
+              <label class="opt"><input type="radio" name="interest" value="Ще не знаю" checked>Ще не знаю</label>
+            </div>
+          </fieldset>
+
+          <div class="fld" id="calc-box" hidden>
+            <label class="opt"><input type="checkbox" id="f-calc" checked>Додати мій розрахунок складу</label>
+            <p class="calc-line" id="calc-line"></p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="bryf__side" aria-labelledby="pv-h">
+        <h2 class="side__title" id="pv-h">Ваше повідомлення</h2>
+        <div class="preview" id="preview"></div>
+        <div class="side__act">
+          <button type="button" class="btn btn--sky" id="btn-tg" hidden>Відкрити Telegram</button>
+          <button type="button" class="btn btn--line" id="btn-copy">Скопіювати текст</button>
+        </div>
+        <p class="tg-note" id="tg-note" hidden>Надсилання в Telegram ще не підключено.</p>
+        <p class="status" id="status" role="status"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__in">
+    <p>© 2026 Антон Журавель</p>
+    <nav aria-label="Навігація в підвалі">
+      <ul>
+        <li><a href="index.html#perevirka">Що перевіряю</a></li>
+        <li><a href="index.html#posluhy">Послуги</a></li>
+        <li><a href="index.html#pryklad">Приклад звіту</a></li>
+        <li><a href="index.html#tsiny">Ціни</a></li>
+        <li><a href="index.html#pro-mene">Про мене</a></li>
+        <li><a href="bryf.html">Описати задачу</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="bryf.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>

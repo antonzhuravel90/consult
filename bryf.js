@@ -1,0 +1,190 @@
+(function () {
+  "use strict";
+
+  var NB = " ";
+  var nf = new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 });
+  function fmt(n) { return nf.format(Math.round(n)).replace(/[\s ]/g, NB); }
+
+  var nick = String((window.SITE && window.SITE.telegram) || "").replace(/^@/, "").trim();
+
+  var form = document.getElementById("form");
+  var brand = document.getElementById("f-brand");
+  var name = document.getElementById("f-name");
+  var orders = document.getElementById("f-orders");
+  var task = document.getElementById("f-task");
+  var calcBox = document.getElementById("calc-box");
+  var calcChk = document.getElementById("f-calc");
+  var calcLine = document.getElementById("calc-line");
+  var preview = document.getElementById("preview");
+  var btnTg = document.getElementById("btn-tg");
+  var btnCopy = document.getElementById("btn-copy");
+  var tgNote = document.getElementById("tg-note");
+  var statusEl = document.getElementById("status");
+
+  var calcText = "";
+
+  function readCalc() {
+    try {
+      var raw = sessionStorage.getItem("calc");
+      if (!raw) return "";
+      var c = JSON.parse(raw);
+      var stock = Number(c.stock), plan = Number(c.plan), slow = Number(c.slow);
+      if (!isFinite(stock) || !isFinite(plan) || !isFinite(slow)) return "";
+      return "склад " + fmt(stock) + NB + "грн, план " + fmt(plan) + NB + "грн на місяць, майже не продається " +
+        slow + NB + "%";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  calcText = readCalc();
+  if (calcText) {
+    calcBox.hidden = false;
+    calcLine.textContent = calcText;
+  }
+
+  function build() {
+    var lines = ["Добрий день! Хочу обговорити задачу."];
+    function add(label, value) {
+      value = String(value || "").trim();
+      if (value) lines.push(label + ": " + value);
+    }
+    add("Бренд", brand.value);
+    add("Мене звати", name.value);
+    var systems = [];
+    var boxes = form.querySelectorAll('input[name="system"]:checked');
+    for (var i = 0; i < boxes.length; i++) systems.push(boxes[i].value);
+    add("Облік", systems.join(", "));
+    add("Замовлень на місяць", orders.value);
+    add("Задача", task.value);
+    var interest = form.querySelector('input[name="interest"]:checked');
+    add("Цікавить", interest ? interest.value : "");
+    if (calcText && calcChk.checked) add("Мій розрахунок", calcText);
+    return lines.join("\n");
+  }
+
+  function renderPreview() {
+    preview.textContent = build();
+  }
+
+  /* Валідація */
+  var rules = [
+    { input: brand, err: document.getElementById("f-brand-err"), msg: "Впишіть назву бренду або адресу сайту" },
+    { input: task, err: document.getElementById("f-task-err"), msg: "Опишіть задачу хоча б одним реченням" }
+  ];
+
+  function setError(rule, on) {
+    if (on) {
+      rule.err.textContent = rule.msg;
+      rule.err.hidden = false;
+      rule.input.setAttribute("aria-invalid", "true");
+      var ids = (rule.input.getAttribute("data-desc") || "").split(" ").filter(Boolean);
+      if (ids.indexOf(rule.err.id) < 0) ids.push(rule.err.id);
+      rule.input.setAttribute("aria-describedby", ids.join(" "));
+    } else {
+      rule.err.textContent = "";
+      rule.err.hidden = true;
+      rule.input.removeAttribute("aria-invalid");
+      var base = rule.input.getAttribute("data-desc");
+      if (base) rule.input.setAttribute("aria-describedby", base);
+      else rule.input.removeAttribute("aria-describedby");
+    }
+  }
+
+  rules.forEach(function (rule) {
+    rule.input.setAttribute("data-desc", rule.input.getAttribute("aria-describedby") || "");
+    rule.input.addEventListener("input", function () {
+      if (rule.input.value.trim()) setError(rule, false);
+    });
+  });
+
+  function validate() {
+    var first = null;
+    rules.forEach(function (rule) {
+      var bad = !rule.input.value.trim();
+      setError(rule, bad);
+      if (bad && !first) first = rule.input;
+    });
+    if (first) {
+      first.focus();
+      return false;
+    }
+    return true;
+  }
+
+  /* Копіювання */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        return navigator.clipboard.writeText(text);
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    }
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+
+  function selectPreview() {
+    var sel = window.getSelection();
+    if (!sel) return;
+    var range = document.createRange();
+    range.selectNodeContents(preview);
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function say(text) { statusEl.textContent = text; }
+
+  /* Запасний шлях для браузерів, де буфер закритий: виділити текст і скопіювати старою командою */
+  function legacyCopy() {
+    selectPreview();
+    try {
+      return document.execCommand("copy");
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function failCopy(okText) {
+    if (legacyCopy()) {
+      say(okText);
+      return;
+    }
+    say("Не вдалося скопіювати автоматично. Текст виділено, скопіюйте його вручну.");
+  }
+
+  function onCopy() {
+    if (!validate()) return;
+    renderPreview();
+    var ok = "Текст скопійовано.";
+    copyText(build()).then(function () { say(ok); }, function () { failCopy(ok); });
+  }
+
+  function onTelegram() {
+    if (!validate()) return;
+    renderPreview();
+    var msg = build();
+    var p = copyText(msg);
+    window.open("https://t.me/" + encodeURIComponent(nick) + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    var ok = "Текст скопійовано. Якщо в чаті він не з'явився сам, вставте його й надішліть.";
+    p.then(function () { say(ok); }, function () { failCopy(ok); });
+  }
+
+  btnCopy.addEventListener("click", onCopy);
+  btnTg.addEventListener("click", onTelegram);
+
+  if (nick) {
+    btnTg.hidden = false;
+  } else {
+    tgNote.hidden = false;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (nick) onTelegram(); else onCopy();
+  });
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+
+  renderPreview();
+})();
