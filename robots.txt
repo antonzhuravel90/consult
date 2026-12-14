@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://antonzhuravel90.github.io/consult/sitemap.xml
+Sitemap: https://zhuravel.win/sitemap.xml
