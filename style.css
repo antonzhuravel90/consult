@@ -254,11 +254,15 @@ strong { font-weight: 700; }
 @media (max-width: 859px) {
   .nav__opt { display: none !important; }
 }
-@media (max-width: 419px) {
-  .nav a:not(.btn) { display: none; }
+/* До 479px шапка компактна: інакше кнопка виходить за край смуги на великих телефонах (420–445px) */
+@media (max-width: 479px) {
   .header__in { width: calc(100% - 24px); padding: 6px 6px 6px 14px; gap: 8px; }
+  .nav { gap: 4px 14px; }
   .brand { font-size: .9rem; }
   .btn--sm { padding: 8px 12px; font-size: .88rem; }
+}
+@media (max-width: 419px) {
+  .nav a:not(.btn) { display: none; }
 }
 
 /* Перший екран */
