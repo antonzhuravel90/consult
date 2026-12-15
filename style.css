@@ -251,7 +251,8 @@ strong { font-weight: 700; }
   transition: transform .45s var(--ease);
 }
 .nav a:not(.btn):hover::after, .nav a[aria-current="page"]:not(.btn)::after { transform: scaleX(1); }
-@media (max-width: 859px) {
+/* Повне меню вміщується в смугу лише від 1020px: вужче (телефон горизонтально, вузьке вікно) лишаються «Ціни» й кнопка */
+@media (max-width: 1019px) {
   .nav__opt { display: none !important; }
 }
 /* До 479px шапка компактна: інакше кнопка виходить за край смуги на великих телефонах (420–445px) */
