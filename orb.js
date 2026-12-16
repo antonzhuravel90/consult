@@ -52,7 +52,7 @@
     for (var k = 0; k < 3; k++) if (near[k][1] > i) links.push([i, near[k][1]]);
   });
   var seats = fib(AGENTS.length, 1.1);
-  AGENTS.forEach(function (a, i) { a.p = seats[i]; a.bump = 0; });
+  AGENTS.forEach(function (a, i) { a.p = seats[i]; a.bump = 0; a.lab = 1; a.tw = 0; a.twKey = ""; });
 
   /* Сигнали між агентами й кільця на місці влучання */
   var msgs = [];
@@ -79,7 +79,7 @@
     return [(pa[0] * ka + pb[0] * kb) * lift, (pa[1] * ka + pb[1] * kb) * lift, (pa[2] * ka + pb[2] * kb) * lift];
   }
 
-  var W = 0, H = 0, R = 0, cx = 0, cy = 0;
+  var W = 0, H = 0, R = 0, cx = 0, cy = 0, fontEpoch = 0;
   var yaw = 0.6, pitch = 0.34, yawOff = 0, pitchOff = 0, tYaw = 0, tPitch = 0, drag = 0;
   var tint = 0, tintTo = 0;
   var cosY, sinY, cosP, sinP;
@@ -110,7 +110,7 @@
     cx = W / 2; cy = H / 2;
   }
 
-  function draw(appear) {
+  function draw(appear, snap) {
     var acc = [0, 1, 2].map(function (i) { return Math.round(SKY[i] + (ROSE[i] - SKY[i]) * tint); });
     var grow = 0.86 + 0.14 * (1 - Math.pow(1 - appear, 3));
     var i, a, b, al;
@@ -173,18 +173,45 @@
 
     /* агенти: дальні спершу, ближні зверху */
     var fs = Math.max(11.5, Math.min(15, R * 0.078));
-    var order = AGENTS.map(function (ag, idx) { return [proj(ag.p, grow), ag, idx]; });
-    order.sort(function (x, y) { return x[0][2] - y[0][2]; });
-    for (i = 0; i < order.length; i++) {
-      var q = order[i][0], ag = order[i][1];
+    var order = AGENTS.map(function (ag, idx) {
+      var q = proj(ag.p, grow);
       var front = clamp01(q[2] * 0.5 + 0.5);
-      var vis = clamp01((appear * 1.6 - 0.25 - order[i][2] / AGENTS.length * 0.5) * 3);
-      if (!vis) continue;
+      var vis = clamp01((appear * 1.6 - 0.25 - idx / AGENTS.length * 0.5) * 3);
       var size = (ag.k === "dir" ? 9 : 7.5) * Math.max(0.72, Math.min(1, R / 200)) * q[3] * (0.7 + 0.3 * front) * (1 + ag.bump * 0.55) * (0.6 + 0.4 * vis);
-      al = (0.4 + 0.6 * front) * vis;
+      return { q: q, ag: ag, idx: idx, front: front, vis: vis, size: size, al: (0.4 + 0.6 * front) * vis, la: clamp01((q[2] + 0.25) / 0.45) * vis };
+    });
+    order.sort(function (x, y) { return x.q[2] - y.q[2]; });
+
+    /* Підписи не накладаються: ближчий агент лишає підпис, дальший ховає свій, якщо їм тісно */
+    var taken = [];
+    for (i = order.length - 1; i >= 0; i--) {
+      var o = order[i];
+      if (!o.vis) continue;
+      var font = (o.ag.k === "dir" ? "600 " : "500 ") + fs + "px Onest, system-ui, sans-serif";
+      var key = font + fontEpoch;
+      if (o.ag.twKey !== key) { ctx.font = font; o.ag.tw = ctx.measureText(o.ag.n).width; o.ag.twKey = key; }
+      o.font = font;
+      o.right = o.q[0] + o.size + 8 + o.ag.tw < W - 2;
+      var x0 = o.right ? o.q[0] + o.size + 8 : o.q[0] - o.size - 8 - o.ag.tw;
+      var box = [x0 - 5, o.q[1] + 1 - fs * 0.7, x0 + o.ag.tw + 5, o.q[1] + 1 + fs * 0.7];
+      var free = o.la > 0.02;
+      for (var t = 0; free && t < taken.length; t++) {
+        var k = taken[t];
+        if (box[0] < k[2] && box[2] > k[0] && box[1] < k[3] && box[3] > k[1]) free = false;
+      }
+      if (free) taken.push(box);
+      /* сам значок ближчого агента теж займає місце */
+      taken.push([o.q[0] - o.size - 2, o.q[1] - o.size - 2, o.q[0] + o.size + 2, o.q[1] + o.size + 2]);
+      o.ag.lab = snap ? (free ? 1 : 0) : o.ag.lab + ((free ? 1 : 0) - o.ag.lab) * 0.14;
+    }
+
+    for (i = 0; i < order.length; i++) {
+      var q = order[i].q, ag = order[i].ag, size = order[i].size;
+      if (!order[i].vis) continue;
+      al = order[i].al;
 
       for (var pi = 0; pi < pings.length; pi++) {
-        if (pings[pi].i !== order[i][2]) continue;
+        if (pings[pi].i !== order[i].idx) continue;
         ctx.strokeStyle = rgba(acc, 0.6 * (1 - pings[pi].t) * al);
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(q[0], q[1], size + 4 + 24 * pings[pi].t, 0, TAU); ctx.stroke();
@@ -196,7 +223,7 @@
         ctx.fillStyle = rgba([Math.round(acc[0] + (255 - acc[0]) * 0.45), Math.round(acc[1] + (255 - acc[1]) * 0.45), Math.round(acc[2] + (255 - acc[2]) * 0.45)], al);
         ctx.beginPath(); ctx.arc(q[0], q[1], size, 0, TAU); ctx.fill();
       } else {
-        ctx.fillStyle = "rgba(18,8,12," + (0.92 * vis).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(18,8,12," + (0.92 * order[i].vis).toFixed(3) + ")";
         ctx.strokeStyle = "rgba(247,238,241," + al.toFixed(3) + ")";
         ctx.lineWidth = 1.5;
         var rr = size * 0.45;
@@ -208,15 +235,13 @@
       ctx.restore();
 
       /* підпис лише в ближній півкулі */
-      var la = clamp01((q[2] + 0.25) / 0.45) * vis;
+      var la = order[i].la * ag.lab;
       if (la > 0.02) {
-        ctx.font = (ag.k === "dir" ? "600 " : "500 ") + fs + "px Onest, system-ui, sans-serif";
+        ctx.font = order[i].font;
         ctx.textBaseline = "middle";
-        var tw = ctx.measureText(ag.n).width;
-        var right = q[0] + size + 8 + tw < W - 2;
-        ctx.textAlign = right ? "left" : "right";
+        ctx.textAlign = order[i].right ? "left" : "right";
         ctx.fillStyle = ag.k === "dir" ? "rgba(247,238,241," + la.toFixed(3) + ")" : "rgba(214,198,205," + la.toFixed(3) + ")";
-        ctx.fillText(ag.n, right ? q[0] + size + 8 : q[0] - size - 8, q[1] + 1);
+        ctx.fillText(ag.n, order[i].right ? q[0] + size + 8 : q[0] - size - 8, q[1] + 1);
       }
     }
   }
@@ -226,11 +251,11 @@
   /* Спокійний стан: один кадр із кількома сигналами в дорозі */
   function still() {
     msgs = [{ a: 0, b: 1, t: 0.62, dur: 1 }, { a: 2, b: 5, t: 0.45, dur: 1 }, { a: 4, b: 3, t: 0.7, dur: 1 }];
-    draw(1);
+    draw(1, true);
     msgs = [];
   }
   still();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (reduce || !running) still(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontEpoch += 1; if (reduce || !running) still(); });
 
   var running = false;
   if ("ResizeObserver" in window) {

@@ -138,14 +138,14 @@
   }
 
   /* Поява блоків. Ті, що входять у кадр разом, ідуть один за одним. */
-  var STEP = 80;
+  var STEP = 45;
   var io = new IntersectionObserver(function (entries) {
     var n = 0;
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
       var el = en.target;
       io.unobserve(el);
-      var delay = Math.min(n, 6) * STEP;
+      var delay = Math.min(n, 5) * STEP;
       n += 1;
       el.style.setProperty("--md", delay + "ms");
       el.classList.add("m-go");
@@ -155,9 +155,9 @@
       setTimeout(function () {
         el.classList.remove("m-go", "m-self", "m-kids", "m-words");
         el.style.removeProperty("--md");
-      }, delay + 2200);
+      }, delay + 1600);
     });
-  }, { threshold: 0.01, rootMargin: "0px 0px -7% 0px" });
+  }, { threshold: 0.01, rootMargin: "0px 0px -3% 0px" });
 
   function watch(selector, kind) {
     document.querySelectorAll(selector).forEach(function (el) {

@@ -63,8 +63,16 @@
     return lines.join("\n");
   }
 
+  /* Кнопка Telegram — звичайне посилання: воно відкривається і у вбудованих браузерах
+     Instagram чи Telegram, де window.open часто блокується. Адресу оновлюємо разом із текстом. */
+  function tgUrl(msg) {
+    return "https://t.me/" + encodeURIComponent(nick) + "?text=" + encodeURIComponent(msg);
+  }
+
   function renderPreview() {
-    preview.textContent = build();
+    var msg = build();
+    preview.textContent = msg;
+    if (nick) btnTg.href = tgUrl(msg);
   }
 
   /* Валідація */
@@ -161,14 +169,15 @@
     copyText(build()).then(function () { say(ok); }, function () { failCopy(ok); });
   }
 
-  function onTelegram() {
-    if (!validate()) return;
+  function onTelegram(e) {
+    if (!validate()) {
+      if (e) e.preventDefault();
+      return;
+    }
     renderPreview();
-    var msg = build();
-    var p = copyText(msg);
-    window.open("https://t.me/" + encodeURIComponent(nick) + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     var ok = "Текст скопійовано. Якщо в чаті він не з'явився сам, вставте його й надішліть.";
-    p.then(function () { say(ok); }, function () { failCopy(ok); });
+    copyText(build()).then(function () { say(ok); }, function () { failCopy(ok); });
+    /* далі браузер сам переходить за посиланням */
   }
 
   btnCopy.addEventListener("click", onCopy);
@@ -182,7 +191,7 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (nick) onTelegram(); else onCopy();
+    if (nick) btnTg.click(); else onCopy();
   });
   form.addEventListener("input", renderPreview);
   form.addEventListener("change", renderPreview);
