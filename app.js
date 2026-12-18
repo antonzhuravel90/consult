@@ -130,11 +130,6 @@
     setNum(res, first);
     textEl.textContent = res.text;
 
-    /* Куля на першому екрані реагує на результат */
-    try {
-      document.dispatchEvent(new CustomEvent("calc", { detail: { short: res.short, first: !!first } }));
-    } catch (e) { /* старий браузер без CustomEvent */ }
-
     var announce = res.label + " " + res.num + ". " + res.text;
     clearTimeout(liveTimer);
     if (first) {
