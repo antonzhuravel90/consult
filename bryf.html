@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -19,10 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0407'/%3E%3Crect x='4' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='22.5' y='13.5' width='5' height='5' rx='1' fill='none' stroke='%23F8ECEF' stroke-width='1'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0407'/%3E%3Crect x='4' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='22.5' y='13.5' width='5' height='5' rx='1' fill='none' stroke='%23F8ECEF' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -136,7 +139,7 @@
 
 <footer class="site-footer">
   <div class="container site-footer__in">
-    <p>© 2026 Антон Журавель</p>
+    <p>© Антон Журавель</p>
     <nav aria-label="Навігація в підвалі">
       <ul>
         <li><a href="./#perevirka">Що перевіряю</a></li>

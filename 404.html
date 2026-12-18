@@ -2,28 +2,53 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0407">
 <meta name="robots" content="noindex">
 <title>Такої сторінки немає — Антон Журавель</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0407'/%3E%3Crect x='4' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='22.5' y='13.5' width='5' height='5' rx='1' fill='none' stroke='%23F8ECEF' stroke-width='1'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0407'/%3E%3Crect x='4' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='22.5' y='13.5' width='5' height='5' rx='1' fill='none' stroke='%23F8ECEF' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <style>
   /* Шляхи від кореня: сайт працює на власному домені zhuravel.win */
-  body { margin: 0; background: #0C0407; color: #F7EEF1; font-family: "Onest", system-ui, sans-serif; }
+  /* Запасне тло задаємо на html: непрозоре тло body закривало б кольорове тло сторінки (.bg) */
+  html { background: #0C0407; }
+  body { margin: 0; color: #F7EEF1; font-family: "Onest", system-ui, sans-serif; }
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<main class="band nf">
+<a class="skip" href="#main">До змісту</a>
+
+<header class="site-header">
+  <div class="container header__in">
+    <a class="brand" href="/">Антон Журавель</a>
+    <nav class="nav" aria-label="Основна навігація">
+      <a class="nav__opt" href="/#perevirka">Що перевіряю</a>
+      <a class="nav__opt" href="/#pryklad">Приклад звіту</a>
+      <a href="/#tsiny">Ціни</a>
+      <a class="nav__opt" href="/vprovadzhennia.html">Впровадження</a>
+      <a class="nav__opt" href="/#pro-mene">Про мене</a>
+      <a class="btn btn--ghost btn--sm" href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Забронювати час</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band nf" id="main">
   <div class="container">
     <h1>Такої сторінки немає</h1>
-    <p><a class="btn btn--sky" href="/">На головну</a></p>
+    <div class="hero__act">
+      <a class="btn btn--sky" href="/">На головну</a>
+      <a class="link-plain" href="/bryf.html">Описати задачу</a>
+    </div>
   </div>
 </main>
 </body>

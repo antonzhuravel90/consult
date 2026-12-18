@@ -1,5 +1,40 @@
 /* Темна сцена: куля агентів на першому екрані, далі верстка на тонких лініях. */
 
+/* Шрифти лежать на сайті (папка fonts), а не на Google Fonts: менше запитів і заголовок не стрибає при завантаженні.
+   Варіативні файли, кирилиця й латиниця окремо; ліцензія обох шрифтів SIL Open Font License. */
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("fonts/geologica-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("fonts/geologica-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/onest-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/onest-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --bg: #0C0407;
   --wine: #571029;
@@ -224,7 +259,7 @@ strong { font-weight: 700; }
   transition: background-color .3s, border-color .3s;
 }
 .site-header.is-stuck .header__in { background: rgba(22, 9, 14, .78); border-color: var(--stroke-hi); }
-.brand { font-family: var(--font-d); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.brand { display: inline-block; padding-block: 8px; font-family: var(--font-d); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: 4px 22px; }
 .nav a:not(.btn) {
   display: inline-block;
@@ -269,13 +304,10 @@ strong { font-weight: 700; }
 .hero { --pt: clamp(40px, 6vw, 80px); }
 .hero__top { display: grid; gap: clamp(24px, 4vw, 40px); }
 @media (max-width: 899px) {
+  /* Спершу текст і кнопки, куля під ними: у першому екрані телефона видно, що пропонується і куди натиснути */
   .hero__top { gap: 0; }
-  .hero__text { display: contents; }
-  .hero h1 { order: 1; }
-  .calc__view { order: 2; margin: -4px calc(var(--pad) * -.5) 4px; }
+  .calc__view { margin: 20px calc(var(--pad) * -.5) 4px; }
   .stage { aspect-ratio: 1 / .92; }
-  .hero__lead { order: 3; }
-  .hero__act { order: 4; }
 }
 @media (min-width: 900px) {
   .hero__top {
