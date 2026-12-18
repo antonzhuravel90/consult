@@ -54,6 +54,25 @@
   window.addEventListener("resize", requestScroll);
   onScroll();
 
+  /* Меню на телефоні: закривається після вибору, дотику поза ним і клавіші Esc */
+  var menu = document.querySelector(".menu");
+  if (menu) {
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) menu.open = false;
+    });
+    document.addEventListener("pointerdown", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    });
+    menu.addEventListener("focusout", function (e) {
+      if (menu.open && e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
+  }
+
   if (reduce) return;
 
   /* Стрічка систем: список дублюється, щоб рух був безперервним */

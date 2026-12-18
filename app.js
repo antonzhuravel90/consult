@@ -8,26 +8,43 @@
     return nf.format(Math.round(n)).replace(/[\s ]/g, NB);
   }
 
-  /* S склад, P план, d частка (%), L = S*(1-d) ходовий товар, r = P/L */
+  /* 1 місяць, 2 місяці, 5 місяців, 1,5 місяця */
+  function monthWord(m) {
+    if (m % 1) return "місяця";
+    var a = m % 10, b = m % 100;
+    if (a === 1 && b !== 11) return "місяць";
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "місяці";
+    return "місяців";
+  }
+  function dec(n) { return String(n).replace(".", ","); }
+
+  var MAX_MONTHS = 24;
+
+  /* S склад, P план, d частка (%), L = S*(1-d) ходовий товар.
+     Висновок починається з відповіді: на скільки місяців плану вистачить ходового товару
+     або скільки товару бракує. */
   function compute(S, P, d) {
     var L = Math.round(S * (1 - d / 100));
-    var r = L > 0 ? P / L : Infinity;
-    var out = { S: S, P: P, d: d, L: L, r: r };
-    if (r <= 1) {
-      out.short = false;
-      out.val = Math.round(r * 100);
-      out.unit = "%";
-      out.num = out.val + NB + "%";
-      var months = (L / P).toFixed(1).replace(".", ",");
-      out.text = "Стільки ходового товару треба продати за місяць, щоб виконати план. Його на складі на " +
-        fmt(L) + NB + "грн, тобто на " + months + NB + "міс. таких продажів.";
+    var out = { S: S, P: P, d: d, L: L, short: P > L };
+    var goods = "Із " + fmt(S) + NB + "грн на складі ходового товару " + fmt(L) + NB + "грн. ";
+    if (!out.short) {
+      var months = L / P;
+      var over = months > MAX_MONTHS;
+      /* До 10 місяців — з десятою часткою, далі цілі; округлюємо вниз, щоб не обіцяти зайвого */
+      out.val = over ? MAX_MONTHS : months < 10 ? Math.floor(months * 10 + 1e-9) / 10 : Math.floor(months);
+      out.label = "Ходового товару вистачить " + (over ? "більш ніж " : "") + "на";
+      out.unit = monthWord(out.val);
+      out.num = dec(out.val) + NB + out.unit;
+      var pct = P / L * 100;
+      out.text = goods + "Щоб виконати план, за місяць треба продати " +
+        (pct < 1 ? "менш ніж 1" : fmt(pct)) + NB + "% від нього.";
     } else {
-      out.short = true;
       out.val = P - L;
+      out.label = "До плану бракує товару на";
       out.unit = "грн";
-      out.num = "−" + fmt(P - L) + NB + "грн";
-      out.text = "Стільки товару бракує до плану, навіть якщо розпродати весь ходовий склад. " +
-        "Потрібна дозакупівля, передзамовлення або інший план.";
+      out.num = fmt(out.val) + NB + "грн";
+      out.text = goods + "Навіть якщо розпродати його весь, план не виконати: " +
+        "потрібна дозакупівля, передзамовлення або інший план.";
     }
     return out;
   }
@@ -44,6 +61,7 @@
   var outStock = document.getElementById("o-stock");
   var outPlan = document.getElementById("o-plan");
   var outSlow = document.getElementById("o-slow");
+  var labelEl = document.getElementById("res-label");
   var numEl = document.getElementById("res-num");
   var unitEl = document.getElementById("res-unit");
   var textEl = document.getElementById("res-text");
@@ -56,9 +74,11 @@
   var shown = { val: 0, unit: "", short: false };
   var tween = null;
   function drawNum(val, res) {
-    numEl.textContent = res.short ? "−" + fmt(val) : String(Math.round(val));
+    /* Під час дорахування показуємо стільки ж знаків, скільки в кінцевому числі */
+    numEl.textContent = res.short ? fmt(val) : res.val % 1 ? dec(val.toFixed(1)) : String(Math.round(val));
   }
   function setNum(res, instant) {
+    labelEl.textContent = res.label;
     unitEl.textContent = res.unit;
     numEl.parentNode.classList.toggle("is-short", res.short);
     if (tween) cancelAnimationFrame(tween);
@@ -115,7 +135,7 @@
       document.dispatchEvent(new CustomEvent("calc", { detail: { short: res.short, first: !!first } }));
     } catch (e) { /* старий браузер без CustomEvent */ }
 
-    var announce = res.num + ". " + res.text;
+    var announce = res.label + " " + res.num + ". " + res.text;
     clearTimeout(liveTimer);
     if (first) {
       liveEl.textContent = announce;
