@@ -1196,3 +1196,23 @@ p, .prices + .note { max-width: 43.2em; }
 @media (min-width: 900px) {
   .calc__res .res__text { max-width: 34.58em; }
 }
+
+/* Портрет у блоці «Про мене». На телефоні стоїть над текстом, від 640px поруч із ним,
+   від 900px займає ліву колонку на всю висоту блоку. */
+.about__photo {
+  display: block;
+  max-width: 420px;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #37342E;
+}
+.about__photo img { display: block; width: 100%; height: auto; }
+@media (min-width: 640px) {
+  .about { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  .about .xp { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  .about { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 64px; }
+  .about__photo { grid-row: 1 / span 2; max-width: none; }
+  .about .xp { grid-column: 2; }
+}
