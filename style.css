@@ -690,6 +690,24 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 }
 .page__lead + .page__lead { margin-top: 12px; }
 
+/* Автоматизація: що роблять руками і що замість цього робить система */
+.swap tbody td:last-child {
+  font-family: var(--font-d);
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+@media (min-width: 760px) {
+  .swap th:first-child { width: 42%; }
+  .swap tbody td { vertical-align: baseline; }
+}
+@media (max-width: 759px) {
+  .swap tbody td:first-child { color: var(--muted); }
+  .swap tbody td:last-child { padding-top: 10px; }
+  .swap td::before { margin-bottom: 2px; font-family: var(--font); line-height: 1.6; letter-spacing: 0; }
+}
+
 /* Ціни */
 .prices { display: grid; gap: 16px; padding: 0; list-style: none; }
 .price {
