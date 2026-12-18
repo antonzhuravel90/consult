@@ -1161,7 +1161,7 @@ h3, .impl dt, .tbl tbody th { font-weight: 600; letter-spacing: -.02em; }
 .posts li:last-child { border-bottom: 1px solid var(--stroke-hi); }
 .posts a { display: grid; gap: 12px 48px; padding: 28px 0 30px; text-decoration: none; }
 .posts__t {
-  max-width: 30ch;
+  max-width: 20.43em;
   font-family: var(--font-d);
   font-size: clamp(1.5rem, 2.7vw, 2.4rem);
   font-weight: 500;
@@ -1181,4 +1181,18 @@ h3, .impl dt, .tbl tbody th { font-weight: 600; letter-spacing: -.02em; }
 .posts a:hover .posts__t { color: var(--sky-hi); }
 @media (min-width: 760px) {
   .posts a { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+}
+
+/* Ширини тексту в em замість ch. Одиниця ch залежить від ширини нуля в поточному шрифті, а в запасному він
+   на 11–13 % вужчий: поки вантажиться справжній шрифт, колонки були вужчі й заголовок займав зайвий рядок.
+   Значення підібрані так, щоб зі справжніми шрифтами ширина лишилася та сама (1ch = 0.681em у Geologica, 0.665em в Onest). */
+h2, .h1--sm { max-width: 13.62em; }
+.band--light h2 { max-width: none; }
+.final h2 { max-width: 12.26em; }
+p, .prices + .note { max-width: 43.2em; }
+.hero__lead, .duo p { max-width: 29.26em; }
+.impl dd, .final p { max-width: 30.59em; }
+.book p { max-width: 34.58em; }
+@media (min-width: 900px) {
+  .calc__res .res__text { max-width: 34.58em; }
 }
