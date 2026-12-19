@@ -14,7 +14,7 @@
 ## Сторінки
 
 - [Аудит продажів, складу й реклами](https://zhuravel.win/): що перевіряється, приклад звіту, ціни, етапи, відповіді на питання
-- [Впровадження](https://zhuravel.win/vprovadzhennia.html): автоматизація процесів, CRM, телефонія, Telegram-боти, аналітика
+- [Автоматизація](https://zhuravel.win/vprovadzhennia.html): автоматизація процесів, CRM, телефонія, Telegram-боти, аналітика
 - [Описати задачу](https://zhuravel.win/bryf.html): коротка форма, з якої складається повідомлення в Telegram
 - [Приклад звіту, PDF](https://zhuravel.win/pryklad-zvitu.pdf): шість сторінок, бренд і числа вигадані
 
