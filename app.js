@@ -26,7 +26,8 @@
   function compute(S, P, d) {
     var L = Math.round(S * (1 - d / 100));
     var out = { S: S, P: P, d: d, L: L, short: P > L };
-    var goods = "Із " + fmt(S) + NB + "грн на складі ходового товару " + fmt(L) + NB + "грн. ";
+    var goods = "Із " + fmt(S) + NB + "грн на складі ходового товару " + fmt(L) + NB + "грн, ще " +
+      fmt(S - L) + NB + "грн лежить у товарі, що майже не продається. ";
     if (!out.short) {
       var months = L / P;
       var over = months > MAX_MONTHS;
