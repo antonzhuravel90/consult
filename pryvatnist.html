@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0407">
+<title>Конфіденційність — Антон Журавель</title>
+<meta name="description" content="Які дані збирає zhuravel.win: лічильник Google Analytics лише за вашою згодою, форма нічого не надсилає сама.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://zhuravel.win/pryvatnist.html">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0407'/%3E%3Crect x='4' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23A9D6F5'/%3E%3Crect x='22.5' y='13.5' width='5' height='5' rx='1' fill='none' stroke='%23F8ECEF' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">До змісту</a>
+
+<header class="site-header">
+  <div class="container header__in">
+    <a class="brand" href="./">Антон Журавель</a>
+    <nav class="nav" aria-label="Основна навігація">
+      <a class="nav__opt" href="./#perevirka">Що перевіряю</a>
+      <a class="nav__opt" href="./#pryklad">Приклад звіту</a>
+      <a class="nav__opt" href="./#tsiny">Ціни</a>
+      <a class="nav__opt" href="vprovadzhennia.html">Автоматизація</a>
+      <a class="nav__opt" href="./#pro-mene">Про мене</a>
+      <a class="btn btn--ghost btn--sm" href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener" aria-label="Забронювати розмову">Забронювати<span class="btn__more">&nbsp;розмову</span></a>
+    </nav>
+    <details class="menu">
+      <summary>Меню</summary>
+      <nav class="menu__list" aria-label="Меню сайту">
+        <a href="./#perevirka">Що перевіряю</a>
+        <a href="./#pryklad">Приклад звіту</a>
+        <a href="./#tsiny">Ціни</a>
+        <a href="vprovadzhennia.html">Автоматизація</a>
+        <a href="./#pro-mene">Про мене</a>
+        <a href="bryf.html">Описати задачу</a>
+        <a class="menu__book" href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Забронювати розмову</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<section class="band page">
+  <div class="container">
+    <h1 class="h1--sm">Конфіденційність</h1>
+    <p class="page__lead">Що збирає цей сайт, куди це йде і як це вимкнути.</p>
+    <dl class="impl priv">
+      <div>
+        <dt>Лічильник відвідувань</dt>
+        <dd>Якщо ви дозволили, Google Analytics рахує візит: які сторінки ви відкрили, звідки прийшли, країну, тип пристрою й натискання основних кнопок. Для цього він ставить cookie. Рекламні функції вимкнено. Без дозволу лічильник не завантажується.</dd>
+        <dd><button type="button" class="btn btn--line btn--sm" id="consent-again" hidden>Змінити рішення</button></dd>
+      </div>
+      <div>
+        <dt>Форма «Описати задачу»</dt>
+        <dd>Форма нічого не надсилає сама. Текст складається у вашому браузері й потрапляє до мене, лише коли ви самі надішлете його в Telegram. У лічильник він не передається.</dd>
+      </div>
+      <div>
+        <dt>Калькулятор</dt>
+        <dd>Числа лишаються у вашому браузері. Якщо ви додасте розрахунок до опису задачі, він зберігається до закриття вкладки.</dd>
+      </div>
+      <div>
+        <dt>Інші сервіси</dt>
+        <dd>Сайт розміщено на GitHub Pages, тож GitHub бачить технічні дані запиту, зокрема IP-адресу. Календар Google і Telegram відкриваються окремо й працюють за своїми правилами.</dd>
+      </div>
+      <div>
+        <dt>Питання про дані</dt>
+        <dd>Антон Журавель, <a href="https://t.me/ZhuravelAnton" target="_blank" rel="noopener">Telegram</a>. Напишіть, якщо хочете дізнатися більше або видалити дані.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__in">
+    <p>© Антон Журавель</p>
+    <nav aria-label="Навігація в підвалі">
+      <ul>
+        <li><a href="./#perevirka">Що перевіряю</a></li>
+        <li><a href="./#pryklad">Приклад звіту</a></li>
+        <li><a href="./#tsiny">Ціни</a></li>
+        <li><a href="vprovadzhennia.html">Автоматизація</a></li>
+        <li><a href="./#pro-mene">Про мене</a></li>
+        <li><a href="bryf.html">Описати задачу</a></li>
+        <li><a href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Забронювати розмову</a></li>
+        <li><a href="pryvatnist.html" aria-current="page">Конфіденційність</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="fx.js"></script>
+<script src="analytics.js"></script>
+</body>
+</html>

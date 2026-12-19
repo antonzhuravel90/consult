@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -175,6 +175,7 @@
         <li><a href="./#pro-mene">Про мене</a></li>
         <li><a href="bryf.html">Описати задачу</a></li>
         <li><a href="https://calendar.app.google/8NELoVFSrHwT5pto9" target="_blank" rel="noopener">Забронювати розмову</a></li>
+        <li><a href="pryvatnist.html">Конфіденційність</a></li>
       </ul>
     </nav>
   </div>
@@ -182,5 +183,6 @@
 
 <script src="config.js"></script>
 <script src="fx.js"></script>
+<script src="analytics.js"></script>
 </body>
 </html>
