@@ -1,4 +1,5 @@
-/* Лічильник відвідувань Google Analytics 4. Вмикається лише після згоди відвідувача.
+/* Лічильник відвідувань Google Analytics 4. Працює без запиту при першому відкритті;
+   вимкнути його можна на сторінці «Конфіденційність», відмова зберігається в браузері.
    Текст заявки, ім'я й бренд сюди не передаються: події містять тільки назву дії та місце на сторінці. */
 (function () {
   "use strict";
@@ -10,8 +11,10 @@
   var KEY = "consent-ga";
   var started = false;
 
-  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* сховище недоступне: спитаємо ще раз */ } }
+  /* Якщо сховище недоступне, вибір діє до закриття сторінки */
+  var mem = null;
+  function get() { try { var v = localStorage.getItem(KEY); return v === null ? mem : v; } catch (e) { return mem; } }
+  function set(v) { mem = v; try { localStorage.setItem(KEY, v); } catch (e) { /* лишається mem */ } }
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -31,7 +34,7 @@
     document.head.appendChild(s);
   }
 
-  /* Відмова після згоди: лічильник замовкає, його cookie видаляються */
+  /* Відмова: лічильник замовкає, його cookie видаляються */
   function stop() {
     window["ga-disable-" + id] = true;
     document.cookie.split(";").forEach(function (c) {
@@ -44,7 +47,7 @@
   }
 
   function track(name, params) {
-    if (started && get() === "yes") gtag("event", name, params || {});
+    if (started && !window["ga-disable-" + id]) gtag("event", name, params || {});
   }
 
   /* Де на сторінці натиснули */
@@ -67,37 +70,23 @@
     else if (/\.pdf$/.test(href)) track("report_open");
   });
 
-  /* Запит згоди: дві однакові кнопки, сторінку не перекриває */
-  var box = null;
-  function ask() {
-    if (box) return;
-    box = document.createElement("section");
-    box.className = "consent";
-    box.setAttribute("aria-label", "Згода на лічильник відвідувань");
-    box.innerHTML =
-      '<p>Можна порахувати ваш візит? Google Analytics поставить cookie, щоб я бачив, які розділи корисні. ' +
-      '<a href="pryvatnist.html">Що збирається</a></p>' +
-      '<div class="consent__act"><button type="button" class="btn btn--line btn--sm" data-v="no">Не рахувати</button>' +
-      '<button type="button" class="btn btn--line btn--sm" data-v="yes">Дозволити</button></div>';
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (!b) return;
-      set(b.getAttribute("data-v"));
-      box.remove();
-      box = null;
-      if (b.getAttribute("data-v") === "yes") start(); else stop();
+  /* Вимкнення на сторінці «Конфіденційність»: кнопка перемикає лічильник і показує його стан */
+  var toggle = document.getElementById("consent-again");
+  var state = document.getElementById("consent-state");
+  function show() {
+    var off = get() === "no";
+    if (state) state.textContent = off ? "Зараз лічильник вимкнено в цьому браузері." : "Зараз лічильник увімкнено.";
+    if (toggle) toggle.textContent = off ? "Увімкнути лічильник" : "Вимкнути лічильник";
+  }
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", function () {
+      if (get() === "no") { set("yes"); start(); } else { set("no"); stop(); }
+      show();
     });
-    document.body.appendChild(box);
   }
+  show();
 
-  /* Кнопка зміни рішення на сторінці «Конфіденційність» */
-  var again = document.getElementById("consent-again");
-  if (again) {
-    again.hidden = false;
-    again.addEventListener("click", ask);
-  }
-
-  var v = get();
-  if (v === "yes") start();
-  else if (v !== "no") ask();
+  /* Запиту при першому відкритті немає (рішення власника, 2026-12-21): рахуємо всіх, хто не відмовився */
+  if (get() !== "no") start();
 })();
