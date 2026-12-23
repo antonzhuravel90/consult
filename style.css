@@ -1193,6 +1193,22 @@ h3, .impl dt, .tbl tbody th { font-weight: 600; letter-spacing: -.02em; }
   .band--light .tbl tbody th { padding-bottom: 14px; font-size: 2.5rem; }
 }
 
+/* Приклади сайтів: знімок і опис, кожен приклад окремим рядком */
+.works { display: grid; gap: clamp(48px, 6vw, 80px); margin: 0; padding: 0; list-style: none; }
+.work { display: grid; gap: 28px; }
+.work__pic { position: relative; padding-bottom: 7%; }
+.work__pic img { display: block; height: auto; border: 1px solid var(--stroke-hi); }
+.work__desk { width: 100%; border-radius: 16px; }
+.work__phone { position: absolute; right: 4%; bottom: 0; width: 21%; border-radius: clamp(10px, 1.6vw, 20px); box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
+.work__txt > p { margin-top: 12px; color: var(--muted); }
+.work__list { margin: 20px 0 0; padding: 0; list-style: none; }
+.work__list li { padding: 12px 0; border-top: 1px solid var(--stroke); }
+.work__link { display: inline-block; margin-top: 16px; padding: 10px 0; text-underline-offset: 5px; }
+.work__link:hover { color: var(--sky-hi); }
+@media (min-width: 900px) {
+  .work { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+}
+
 /* Дописи з LinkedIn: великі рядки на тонких лініях */
 .posts__lead { margin: -8px 0 clamp(28px, 4vw, 48px); color: var(--muted); }
 .posts { display: grid; margin: 0; padding: 0; list-style: none; }
