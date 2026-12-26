@@ -620,6 +620,10 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 .tbl--report tbody th { font-size: 1rem; white-space: normal; min-width: 11.5rem; }
 .tbl--report tbody td { color: var(--text); }
 .tbl--report td strong { color: var(--sky-hi); }
+@media (min-width: 760px) and (max-width: 899px) {
+  .tbl--report th, .tbl--report td { padding-inline: 8px; }
+  .tbl--report tbody th { min-width: 0; }
+}
 
 .dl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
 .dl__note { font-size: .95rem; color: var(--muted); }
@@ -721,6 +725,10 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 .an__list > div { padding: 22px 0 26px; border-top: 1px solid var(--stroke-hi); }
 .an__list dt { font-family: var(--font-d); font-size: 1.35rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
 .an__list dd { margin: 8px 0 0; max-width: 30.59em; color: var(--muted); }
+.an--short { display: block; }
+@media (min-width: 760px) {
+  .an--short .an__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); }
+}
 .an__ex { margin: 0; align-self: start; }
 .an__ex figcaption { margin-bottom: 18px; font-weight: 600; }
 .an__ex table { width: 100%; border-collapse: collapse; }
@@ -1184,6 +1192,7 @@ h3, .impl dt, .tbl tbody th { font-weight: 600; letter-spacing: -.02em; }
 
 /* Приклади сайтів: знімок і опис, кожен приклад окремим рядком */
 .works { display: grid; gap: clamp(48px, 6vw, 80px); margin: 0; padding: 0; list-style: none; }
+.h2--tight + .works { margin-top: clamp(28px, 4vw, 48px); }
 .work { display: grid; gap: 28px; }
 .work__pic { position: relative; padding-bottom: 7%; }
 .work__pic img { display: block; height: auto; border: 1px solid var(--stroke-hi); }

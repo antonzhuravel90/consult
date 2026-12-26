@@ -129,11 +129,11 @@
       </div>
       <div>
         <dt>Сайти й мобільні застосунки</dt>
-        <dd>Сайт створюю за 1 тиждень, <a href="./#saity">ось приклад</a>. Мобільні застосунки роблю під задачу бізнесу.</dd>
+        <dd>Сайт створюю за 1 тиждень, <a href="#saity">ось приклад</a>. Мобільні застосунки роблю під задачу бізнесу.</dd>
       </div>
       <div>
         <dt>Аналітика</dt>
-        <dd>Налаштування вебаналітики й UTM-міток, панелі в Power BI або Looker Studio.</dd>
+        <dd>Налаштування вебаналітики й UTM-міток, панелі в Power BI або Looker Studio. <a href="#analityka">Як читати звіт</a></dd>
       </div>
     </dl>
     <div class="ticker">
@@ -145,6 +145,62 @@
           </ul>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="analityka" aria-labelledby="an-h">
+  <div class="container">
+    <div class="an">
+      <div>
+        <h2 class="h2--tight" id="an-h">Як читати звіт</h2>
+        <p class="lede">Виручка та сама, і здається, що все добре. Інші числа поруч показують, що купує менша частка відвідувачів.</p>
+      </div>
+      <figure class="sheet an__ex">
+        <figcaption>Приклад: виручка не змінилася, а проблема є. Числа вигадані.</figcaption>
+        <table>
+          <thead>
+            <tr><th scope="col">Показник</th><th scope="col">Минулий тиждень</th><th scope="col">Цей тиждень</th><th scope="col">Що це означає</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Виручка, грн</th><td>120&nbsp;000</td><td>120&nbsp;000</td><td>На перший погляд усе спокійно</td></tr>
+            <tr><th scope="row">Відвідувачі сайту</th><td>3&nbsp;200</td><td>4&nbsp;000</td><td>Людей прийшло на чверть більше</td></tr>
+            <tr><th scope="row">Замовлення</th><td>80</td><td>80</td><td>А купило стільки само</td></tr>
+            <tr><th scope="row">Конверсія</th><td>2,5&nbsp;%</td><td>2&nbsp;%</td><td>Отже, купує менша частка</td></tr>
+          </tbody>
+        </table>
+        <p class="an__sum"><strong>Що робити.</strong> Перевірити сторінку товару й те, кого приводить реклама. Бюджет поки не збільшувати.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="saity" aria-labelledby="web-h">
+  <div class="container">
+    <h2 class="h2--tight" id="web-h">Приклад сайту</h2>
+    <!-- Приклади сайтів: щоб додати ще один, скопіюйте <li class="work">…</li>, замініть знімки в img/, назву, опис і посилання -->
+    <ul class="works">
+      <li class="work">
+        <div class="work__pic">
+          <img class="work__desk" src="img/sait-natali-1200.webp" srcset="img/sait-natali-720.webp 720w, img/sait-natali-1200.webp 1200w" sizes="(min-width: 900px) 660px, calc(100vw - 40px)" width="1200" height="700" loading="lazy" decoding="async" alt="Головна сторінка сайту Наталі Журавель на комп'ютері: книжкова шафа з випусками журналу «Колесо року»">
+          <img class="work__phone" src="img/sait-natali-telefon-360.webp" width="360" height="739" loading="lazy" decoding="async" alt="Той самий сайт на телефоні">
+        </div>
+        <div class="work__txt">
+          <h3>Сайт Наталі Журавель</h3>
+          <p>Наталі продає журнал і книги в PDF та записує на консультації таро.</p>
+          <ul class="work__list">
+            <li>Уривок журналу можна погортати до покупки</li>
+            <li>Кнопки «Купити» й «Записатися» ведуть у Telegram або Instagram</li>
+            <li>Свої книги клієнти відкривають в особистому кабінеті</li>
+            <li>Акції та доступи Наталі змінює сама</li>
+          </ul>
+          <a class="work__link" href="https://natalia.zhuravel.win/" target="_blank" rel="noopener">Відкрити сайт Наталі</a>
+        </div>
+      </li>
+    </ul>
+    <div class="dl">
+      <a class="btn btn--line" href="bryf.html">Замовити сайт</a>
+      <p class="dl__note">Ціну називаю після опису задачі, до старту.</p>
     </div>
   </div>
 </section>
