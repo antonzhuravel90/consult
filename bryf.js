@@ -157,16 +157,36 @@
   function failCopy(okText) {
     if (legacyCopy()) {
       say(okText);
-      return;
+      return true;
     }
     say("Не вдалося скопіювати автоматично. Текст виділено, скопіюйте його вручну.");
+    return false;
+  }
+
+  /* «Скопійовано» на самій кнопці: лише після справжнього копіювання, на дві секунди.
+     Номер спроби відсікає запізнілі відповіді від попередніх натискань */
+  var copyNo = 0;
+  var copyTimer = null;
+  function resetCopy() {
+    copyNo++;
+    clearTimeout(copyTimer);
+    btnCopy.classList.remove("is-ok");
+    say("");
+  }
+  function showCopied() {
+    btnCopy.classList.add("is-ok");
+    copyTimer = setTimeout(function () { btnCopy.classList.remove("is-ok"); }, 2000);
   }
 
   function onCopy() {
     if (!validate()) return;
     renderPreview();
+    resetCopy();
     var ok = "Текст скопійовано.";
-    copyText(build()).then(function () { say(ok); }, function () { failCopy(ok); });
+    var n = copyNo;
+    copyText(build()).then(function () { if (n === copyNo) { say(ok); showCopied(); } }, function () {
+      if (n === copyNo && failCopy(ok)) showCopied();
+    });
   }
 
   function onTelegram(e) {
@@ -193,8 +213,10 @@
     e.preventDefault();
     if (nick) btnTg.click(); else onCopy();
   });
-  form.addEventListener("input", renderPreview);
-  form.addEventListener("change", renderPreview);
+  /* Після правки старий статус уже неправда: скопійовано попередній текст */
+  function onEdit() { resetCopy(); renderPreview(); }
+  form.addEventListener("input", onEdit);
+  form.addEventListener("change", onEdit);
 
   renderPreview();
 })();

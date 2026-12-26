@@ -26,7 +26,7 @@
 <link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1226">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -128,7 +128,7 @@
         <div class="preview" id="preview"></div>
         <div class="side__act">
           <a class="btn btn--sky" id="btn-tg" href="https://t.me/" target="_blank" rel="noopener" hidden>Надіслати в Telegram</a>
-          <button type="button" class="btn btn--line" id="btn-copy">Скопіювати текст</button>
+          <button type="button" class="btn btn--line copy" id="btn-copy" aria-label="Скопіювати текст"><span class="copy__idle" aria-hidden="true">Скопіювати текст</span><span class="copy__ok" aria-hidden="true">Скопійовано</span></button>
         </div>
         <p class="tg-note" id="tg-note" hidden>Надсилання в Telegram ще не підключено.</p>
         <p class="status" id="status" role="status"></p>
@@ -165,7 +165,7 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="bryf.js"></script>
+<script src="bryf.js?v=1226"></script>
 <script src="fx.js"></script>
 <script src="analytics.js"></script>
 </body>
