@@ -98,7 +98,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+/* Відступ під закріплену шапку: елемент у фокусі не ховається під нею */
+html { -webkit-text-size-adjust: 100%; background: var(--bg); scroll-padding-top: 5rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -115,7 +116,7 @@ body {
   overflow-x: clip;
 }
 
-[id] { scroll-margin-top: 96px; }
+[id] { scroll-margin-top: 1rem; }
 [hidden] { display: none !important; }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
@@ -239,13 +240,13 @@ strong { font-weight: 700; }
   background: var(--sky-hi);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset;
 }
-.btn--sky:hover { background: #fff; }
+@media (hover: hover) { .btn--sky:hover { background: #fff; } }
 .btn--line, .btn--ghost {
   color: var(--text);
   background: var(--glass);
   border-color: var(--stroke-hi);
 }
-.btn--line:hover, .btn--ghost:hover { background: var(--glass-hi); border-color: rgba(169, 214, 245, .6); }
+@media (hover: hover) { .btn--line:hover, .btn--ghost:hover { background: var(--glass-hi); border-color: rgba(169, 214, 245, .6); } }
 .btn--sm { min-height: 44px; padding: 8px 20px; font-size: 1rem; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-2px); }
@@ -261,7 +262,7 @@ strong { font-weight: 700; }
   text-underline-offset: 5px;
   transition: color .2s;
 }
-.link-plain:hover { color: var(--text); }
+@media (hover: hover) { .link-plain:hover { color: var(--text); } }
 
 /* Шапка: плаваюча скляна смуга */
 .site-header {
@@ -298,7 +299,7 @@ strong { font-weight: 700; }
   white-space: nowrap;
   transition: color .2s;
 }
-.nav a:not(.btn):hover { color: var(--text); }
+@media (hover: hover) { .nav a:not(.btn):hover { color: var(--text); } }
 .nav a:not(.btn) { position: relative; }
 .nav a:not(.btn)::after {
   content: "";
@@ -312,7 +313,8 @@ strong { font-weight: 700; }
   transform-origin: 0 50%;
   transition: transform .45s var(--ease);
 }
-.nav a:not(.btn):hover::after, .nav a[aria-current="page"]:not(.btn)::after { transform: scaleX(1); }
+.nav a[aria-current="page"]:not(.btn)::after { transform: scaleX(1); }
+@media (hover: hover) { .nav a:not(.btn):hover::after { transform: scaleX(1); } }
 /* Меню на телефоні: <details>, тому відкривається й без JavaScript */
 .menu { display: none; }
 .menu summary {
@@ -348,7 +350,8 @@ strong { font-weight: 700; }
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .9);
 }
 .menu__list a { display: block; padding: 11px 14px; border-radius: 14px; font-size: 1.0625rem; text-decoration: none; }
-.menu__list a:hover, .menu__list a:active { background: var(--glass-hi); }
+@media (hover: hover) { .menu__list a:hover { background: var(--glass-hi); } }
+.menu__list a:active { background: var(--glass-hi); }
 .menu__list a[aria-current="page"] { color: var(--sky-hi); background: var(--glass); }
 .menu__list .menu__book { display: none; }
 
@@ -936,7 +939,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 0; list-style: none; }
 .site-footer a { display: inline-block; padding-block: 10px; text-decoration: none; transition: color .2s; }
-.site-footer a:hover { color: var(--text); }
+@media (hover: hover) { .site-footer a:hover { color: var(--text); } }
 
 /* Сторінка опису задачі */
 .page { --pt: clamp(40px, 6vw, 72px); }
@@ -968,7 +971,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
   border-radius: 14px;
   transition: border-color .2s, box-shadow .2s, background-color .2s;
 }
-.in:hover { border-color: rgba(255, 255, 255, .38); }
+@media (hover: hover) { .in:hover { border-color: rgba(255, 255, 255, .38); } }
 .in:focus-visible {
   outline: none;
   border-color: var(--sky);
@@ -992,7 +995,7 @@ textarea.in { min-height: 140px; resize: vertical; }
   cursor: pointer;
   transition: border-color .2s, background-color .2s;
 }
-.opt:hover { border-color: var(--stroke-hi); }
+@media (hover: hover) { .opt:hover { border-color: var(--stroke-hi); } }
 .opt:has(input:checked) { border-color: rgba(169, 214, 245, .7); background: rgba(169, 214, 245, .14); }
 .opt:has(input:focus-visible) { outline: 2px solid var(--sky); outline-offset: 2px; }
 .opt input { width: 20px; height: 20px; margin: 0; accent-color: var(--sky); }
@@ -1100,9 +1103,9 @@ h3, .impl dt, .tbl tbody th { font-weight: 600; letter-spacing: -.02em; }
 
 /* Головна кнопка: біла на темному */
 .btn--sky { background: #fff; box-shadow: none; }
-.btn--sky:hover { background: var(--sky-hi); }
+@media (hover: hover) { .btn--sky:hover { background: var(--sky-hi); } }
 .site-header .btn--ghost { color: #12060A; background: #fff; border-color: transparent; }
-.site-header .btn--ghost:hover { background: var(--sky-hi); border-color: transparent; }
+@media (hover: hover) { .site-header .btn--ghost:hover { background: var(--sky-hi); border-color: transparent; } }
 
 /* Шапка: суцільна смуга на всю ширину замість плаваючої «пігулки» */
 .site-header {
@@ -1190,7 +1193,7 @@ h3, .impl dt, .tbl tbody th { font-weight: 600; letter-spacing: -.02em; }
 .work__list { margin: 20px 0 0; padding: 0; list-style: none; }
 .work__list li { padding: 12px 0; border-top: 1px solid var(--stroke); }
 .work__link { display: inline-block; margin-top: 16px; padding: 10px 0; text-underline-offset: 5px; }
-.work__link:hover { color: var(--sky-hi); }
+@media (hover: hover) { .work__link:hover { color: var(--sky-hi); } }
 @media (min-width: 900px) {
   .work { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 }
@@ -1219,7 +1222,7 @@ h3, .impl dt, .tbl tbody th { font-weight: 600; letter-spacing: -.02em; }
   text-underline-offset: 5px;
   white-space: nowrap;
 }
-.posts a:hover .posts__t { color: var(--sky-hi); }
+@media (hover: hover) { .posts a:hover .posts__t { color: var(--sky-hi); } }
 @media (min-width: 760px) {
   .posts a { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
 }
