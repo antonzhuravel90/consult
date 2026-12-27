@@ -1,4 +1,4 @@
-/* Рух поза першим екраном: смуга прокрутки, смуга п'яти днів, стрічка систем, плашки розмірів. І меню на телефоні. */
+/* Рух поза першим екраном: смуга прокрутки, смуга п'яти днів, плашки розмірів. І меню на телефоні. */
 (function () {
   "use strict";
 
@@ -62,18 +62,6 @@
   }
 
   if (reduce) return;
-
-  /* Стрічка систем: список дублюється, щоб рух був безперервним */
-  document.querySelectorAll(".ticker").forEach(function (t) {
-    var track = t.querySelector(".ticker__track");
-    var list = track && track.querySelector("ul");
-    if (!list) return;
-    var copy = list.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    copy.removeAttribute("aria-labelledby");
-    track.appendChild(copy);
-    t.classList.add("is-run");
-  });
 
   /* Плашки розмірів у прикладі звіту вискакують, коли рядок входить у кадр */
   if (!("IntersectionObserver" in window)) return;

@@ -55,7 +55,7 @@
     var boxes = form.querySelectorAll('input[name="system"]:checked');
     for (var i = 0; i < boxes.length; i++) systems.push(boxes[i].value);
     add("Облік", systems.join(", "));
-    add("Замовлень на місяць", orders.value);
+    add("Замовлень на місяць", ordersOk() ? orders.value : "");
     add("Задача", task.value);
     var interest = form.querySelector('input[name="interest"]:checked');
     add("Цікавить", interest ? interest.value : "");
@@ -75,11 +75,19 @@
     if (nick) btnTg.href = tgUrl(msg);
   }
 
+  /* Кількість замовлень необов'язкова, але якщо вона є, то ціла й не від'ємна: поле типу number пропускає «-5» і «1e5» */
+  function ordersOk() {
+    return !(orders.validity && orders.validity.badInput) && /^\d*$/.test(orders.value.trim());
+  }
+
   /* Валідація */
   var rules = [
     { input: brand, err: document.getElementById("f-brand-err"), msg: "Впишіть назву бренду або адресу сайту" },
+    { input: orders, err: document.getElementById("f-orders-err"), msg: "Впишіть ціле число, наприклад 300", ok: ordersOk },
     { input: task, err: document.getElementById("f-task-err"), msg: "Опишіть задачу хоча б одним реченням" }
   ];
+
+  function isBad(rule) { return rule.ok ? !rule.ok() : !rule.input.value.trim(); }
 
   function setError(rule, on) {
     if (on) {
@@ -102,20 +110,20 @@
   rules.forEach(function (rule) {
     rule.input.setAttribute("data-desc", rule.input.getAttribute("aria-describedby") || "");
     rule.input.addEventListener("input", function () {
-      if (rule.input.value.trim()) setError(rule, false);
+      if (!isBad(rule)) setError(rule, false);
     });
   });
 
   function validate() {
     var first = null;
     rules.forEach(function (rule) {
-      var bad = !rule.input.value.trim();
+      var bad = isBad(rule);
       setError(rule, bad);
       if (bad && !first) first = rule.input;
     });
     if (first) {
       first.focus();
-      say("Заповніть поля із зірочкою, і кнопка спрацює.");
+      say(first === orders ? "Виправте кількість замовлень і спробуйте ще раз." : "Заповніть поля із зірочкою, і кнопка спрацює.");
       return false;
     }
     return true;
