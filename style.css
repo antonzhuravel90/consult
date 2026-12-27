@@ -122,6 +122,8 @@ body {
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3 { overflow-wrap: break-word; }
 p { max-width: 65ch; }
+/* Без самотнього слова в останньому рядку */
+p, dd, td, li, figcaption { text-wrap: pretty; }
 
 h1, h2 {
   font-family: var(--font-d);
@@ -132,7 +134,7 @@ h1, h2 {
 h1 { font-size: clamp(2.4rem, 4.9vw, 4.7rem); line-height: 1; }
 h2 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1.04; max-width: 20ch; margin-bottom: clamp(32px, 4.6vw, 64px); }
 .h2--tight { margin-bottom: 20px; }
-h3 { font-family: var(--font-d); font-size: 1.2rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+h3 { font-family: var(--font-d); font-size: 1.2rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
 
 a { color: inherit; }
 strong { font-weight: 700; }
@@ -233,7 +235,8 @@ strong { font-weight: 700; }
   cursor: pointer;
   border: 1px solid transparent;
   border-radius: 999px;
-  transition: transform var(--pop-d) var(--spring-pop), background-color .25s, border-color .25s;
+  transition: transform var(--pop-d) var(--spring-pop), scale .15s ease-out, background-color .15s, border-color .15s;
+  text-wrap: balance;
 }
 .btn--sky {
   color: #12060A;
@@ -251,7 +254,11 @@ strong { font-weight: 700; }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-2px); }
 }
-.btn:active { transform: scale(.96); }
+/* Натискання: швидке стискання окремою властивістю scale, щоб не сперечалося з підйомом при наведенні.
+   Колір теж змінюється (правила :active у блоці стилю нижче), тож відгук є і без руху */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active { scale: .96; }
+}
 
 .link-plain {
   display: inline-block;
@@ -354,6 +361,17 @@ strong { font-weight: 700; }
 .menu__list a:active { background: var(--glass-hi); }
 .menu__list a[aria-current="page"] { color: var(--sky-hi); background: var(--glass); }
 .menu__list .menu__book { display: none; }
+/* Меню виростає з кнопки «Меню» і так само швидко згортається. Закрите не ловить дотики */
+.menu:not([open]) .menu__list { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu__list { transform-origin: top right; scale: .97; transition: scale .15s ease-out; }
+  .menu[open] .menu__list { scale: 1; transition-duration: .25s; }
+  .menu::details-content { opacity: 0; transition: opacity .15s ease-out, content-visibility .15s allow-discrete; }
+  .menu[open]::details-content { opacity: 1; transition-duration: .25s; }
+  @starting-style {
+    .menu[open] .menu__list { scale: .97; }
+  }
+}
 
 /* Межі шапки задано в em (1em = 16px за звичайного шрифту): якщо людина збільшила шрифт, шапка стискається раніше */
 /* Повне меню вміщується в смугу лише від 1080px: вужче (телефон, вузьке вікно) лишаються кнопка запису й «Меню» */
@@ -410,11 +428,13 @@ strong { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) {
   .header__in { animation: drop var(--soft-d) var(--spring-soft) both; }
   .w { animation: word var(--soft-d) var(--spring-soft) both; animation-delay: calc(var(--i) * 55ms + 120ms); }
-  .hero__lead, .hero__act, .page__lead { animation: fade-up var(--soft-d) var(--spring-soft) .55s both; }
+  .hero__lead, .page__lead { animation: fade-up var(--soft-d) var(--spring-soft) .3s both; }
+  /* Кнопки, калькулятор і форма з'являються майже одразу: на них не треба чекати */
+  .hero__act { animation: fade-up var(--soft-d) var(--spring-soft) .15s both; }
   .board { animation: fade-up var(--soft-d) var(--spring-soft) .45s both; }
   .board .sz { animation: chip var(--pop-d) var(--spring-pop) calc(var(--ci) * 45ms + .8s) both; }
-  .calc__fields, .bryf__form { animation: fade-up var(--soft-d) var(--spring-soft) .65s both; }
-  .calc__res, .bryf__side { animation: fade-up var(--soft-d) var(--spring-soft) .75s both; }
+  .calc__fields, .bryf__form { animation: fade-up var(--soft-d) var(--spring-soft) .15s both; }
+  .calc__res, .bryf__side { animation: fade-up var(--soft-d) var(--spring-soft) .25s both; }
 }
 @keyframes drop {
   from { opacity: 0; transform: translateY(-60%); }
@@ -469,6 +489,10 @@ strong { font-weight: 700; }
   .calc__res .res__num { font-size: clamp(3.6rem, 7vw, 5.6rem); }
   .calc__res .res__text { max-width: 52ch; font-size: 1.12rem; }
   .calc__res .btn { width: auto; align-self: flex-start; }
+  /* Невидимий найдовший висновок тримає висоту, тож число й кнопка стоять на місці, поки рухають повзунок */
+  .res__text { display: grid; }
+  .res__text > span { grid-area: 1 / 1; }
+  .res__text > .res__max { display: block; visibility: hidden; }
 }
 
 .field {
@@ -479,8 +503,14 @@ strong { font-weight: 700; }
 }
 .field + .field { margin-top: 14px; }
 .field label { font-size: .95rem; color: var(--muted); }
-.field output { font-weight: 600; white-space: nowrap; color: var(--sky-hi); }
+/* Місце під найдовше число «20 000 000 грн»: інакше підпис переноситься посеред руху і повзунок тікає з-під пальця */
+.field output { min-width: 7.9em; text-align: right; font-weight: 600; white-space: nowrap; color: var(--sky-hi); }
 .field input[type="range"] { grid-column: 1 / -1; width: 100%; }
+/* Найвужчі телефони: число під підписом, інакше підпис стискається до трьох-чотирьох рядків */
+@media (max-width: 359px) {
+  .field { grid-template-columns: 1fr; }
+  .field output { text-align: left; }
+}
 
 input[type="range"] {
   --p: 50%;
@@ -520,6 +550,7 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 0 0 6px rgba(169, 214, 245, .16), 0 6px 18px rgba(169, 214, 245, .5);
 }
 input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); box-shadow: 0 0 0 10px rgba(169, 214, 245, .2), 0 6px 24px rgba(169, 214, 245, .7); }
+input[type="range"]:active::-moz-range-thumb { box-shadow: 0 0 0 10px rgba(169, 214, 245, .2), 0 6px 24px rgba(169, 214, 245, .7); }
 input[type="range"]:focus { outline: none; }
 input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; border-radius: 10px; }
 
@@ -561,6 +592,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 .res__num.is-short { color: #FFB1C6; }
 .res__unit { font-size: .5em; letter-spacing: -.01em; }
 .res__text { margin-top: 12px; }
+.res__max { display: none; }
 .res__note { margin-top: 12px; font-size: .92rem; color: var(--muted); }
 .calc__res .btn { margin-top: 20px; }
 @media (max-width: 899px) {
@@ -888,6 +920,8 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
   font-weight: 700;
   cursor: pointer;
   list-style: none;
+  text-wrap: balance;
+  transition: color .15s;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
@@ -905,9 +939,14 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 .faq details::details-content {
   block-size: 0;
   overflow: clip;
-  transition: block-size .45s var(--ease), content-visibility .45s allow-discrete;
 }
 .faq details[open]::details-content { block-size: auto; }
+@media (hover: hover) { .faq summary:hover { color: var(--sky-hi); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* Закривається швидше, ніж відкривається */
+  .faq details::details-content { transition: block-size .2s ease-out, content-visibility .2s allow-discrete; }
+  .faq details[open]::details-content { transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
+}
 
 /* Фінал */
 .final__in {
@@ -962,7 +1001,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--sky); outline-offse
 .req-note { color: var(--muted); margin-bottom: 24px; font-size: .95rem; }
 
 .fld, .fset { margin: 0 0 26px; padding: 0; border: 0; min-width: 0; }
-.fld:last-child, .fset:last-child { margin-bottom: 0; }
+.fld:last-child, .fset:last-child, .fset:has(+ [hidden]:last-child) { margin-bottom: 0; }
 .fld > label, .fset > legend { display: block; padding: 0; font-weight: 600; }
 .hint { margin-top: 2px; font-size: .92rem; color: var(--muted); }
 .fld .in { margin-top: 8px; }
@@ -1005,6 +1044,7 @@ textarea.in { min-height: 140px; resize: vertical; }
 }
 @media (hover: hover) { .opt:hover { border-color: var(--stroke-hi); } }
 .opt:has(input:checked) { border-color: rgba(169, 214, 245, .7); background: rgba(169, 214, 245, .14); }
+.opt:active { background: rgba(169, 214, 245, .22); }
 .opt:has(input:focus-visible) { outline: 2px solid var(--sky); outline-offset: 2px; }
 .opt input { width: 20px; height: 20px; margin: 0; accent-color: var(--sky); }
 .opt input:focus-visible { outline: none; }
@@ -1026,6 +1066,21 @@ textarea.in { min-height: 140px; resize: vertical; }
 }
 .preview::selection { background: #571029; color: #fff; }
 .side__act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+/* Обидва написи лежать в одній клітинці: кнопка не змінює ширину, коли показує «Скопійовано» */
+.copy { display: inline-grid; place-items: center; }
+.copy > span { grid-area: 1 / 1; transition: opacity .15s ease-out; }
+.copy__ok, .copy.is-ok .copy__idle { opacity: 0; }
+.copy.is-ok .copy__ok { opacity: 1; }
+.copy__ok::before {
+  content: "";
+  display: inline-block;
+  width: .38em;
+  height: .72em;
+  margin-right: .6em;
+  border: solid var(--sky);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.12em) rotate(45deg);
+}
 .status { margin-top: 16px; font-weight: 600; color: var(--sky-hi); }
 .status:empty { display: none; }
 .tg-note { margin-top: 16px; color: var(--muted); }
@@ -1040,7 +1095,7 @@ textarea.in { min-height: 140px; resize: vertical; }
 
 @media (prefers-reduced-motion: reduce) {
   .bg i { animation: none; }
-  .btn { transition: none; }
+  .btn, .copy > span { transition: none; }
 }
 
 /* Смуга прокрутки сторінки */
@@ -1093,7 +1148,7 @@ textarea.in { min-height: 140px; resize: vertical; }
 .book__title { max-width: none; margin-bottom: 8px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; }
 .book p { color: var(--muted); max-width: 52ch; }
 @media (prefers-reduced-motion: no-preference) {
-  .book { animation: fade-up var(--soft-d) var(--spring-soft) .6s both; }
+  .book { animation: fade-up var(--soft-d) var(--spring-soft) .3s both; }
 }
 
 /* ============================================================================================
@@ -1114,6 +1169,9 @@ h3, .impl dt, .tbl tbody th { font-weight: 600; letter-spacing: -.02em; }
 @media (hover: hover) { .btn--sky:hover { background: var(--sky-hi); } }
 .site-header .btn--ghost { color: #12060A; background: #fff; border-color: transparent; }
 @media (hover: hover) { .site-header .btn--ghost:hover { background: var(--sky-hi); border-color: transparent; } }
+
+.btn--line:active { background: var(--stroke-hi); }
+.btn--sky:active, .site-header .btn--ghost:active { background: #C3E2F8; }
 
 /* Шапка: суцільна смуга на всю ширину замість плаваючої «пігулки» */
 .site-header {
@@ -1259,7 +1317,7 @@ p, .prices + .note { max-width: 43.2em; }
   overflow: hidden;
   background: #37342E;
 }
-.about__photo img { display: block; width: 100%; height: auto; }
+.about__photo img { display: block; width: 100%; height: auto; border-radius: inherit; outline: 1px solid rgba(255, 255, 255, .1); outline-offset: -1px; }
 @media (min-width: 640px) {
   .about { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); column-gap: 40px; align-items: start; }
   .about .xp { grid-column: 1 / -1; }

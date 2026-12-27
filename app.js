@@ -154,5 +154,8 @@
   addLink.addEventListener("click", saveCalc);
   addLink.addEventListener("auxclick", saveCalc);
 
+  /* Найдовший можливий висновок: невидимо тримає висоту картки (див. .res__max у style.css) */
+  document.getElementById("res-max").textContent = compute(19900000, 10000000, 90).text;
+
   update(true);
 })();
