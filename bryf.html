@@ -26,7 +26,7 @@
 <link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1227">
+<link rel="stylesheet" href="style.css?v=1228">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -62,7 +62,7 @@
 <section class="band page">
   <div class="container">
     <h1 class="h1--sm"><span class="w" style="--i:0">Опишіть</span> <span class="w" style="--i:1">задачу</span> <span class="w" style="--i:2">за</span> <span class="w" style="--i:3">дві</span> <span class="w" style="--i:4">хвилини</span></h1>
-    <p class="page__lead">З відповідей складеться повідомлення, яке ви надішлете мені в Telegram. Сама форма нічого не надсилає. Відповім письмово протягом робочого дня.</p>
+    <p class="page__lead" id="lead">З відповідей складеться повідомлення, яке ви надішлете мені в Telegram. Сама форма нічого не надсилає. Відповім письмово протягом робочого дня.</p>
 
     <div class="bryf">
       <div class="bryf__form">
@@ -78,6 +78,18 @@
           <div class="fld">
             <label for="f-name">Як до вас звертатися</label>
             <input class="in" type="text" id="f-name" name="name" autocomplete="name">
+          </div>
+
+          <div class="fld" id="contact-box" hidden>
+            <label for="f-contact">Як з вами зв'язатися <span aria-hidden="true">*</span></label>
+            <p class="hint" id="f-contact-hint">Телефон, email або нік у Telegram</p>
+            <input class="in" type="text" id="f-contact" name="contact" maxlength="200" required aria-required="true" aria-describedby="f-contact-hint">
+            <p class="err" id="f-contact-err" hidden></p>
+          </div>
+
+          <div class="vh" aria-hidden="true">
+            <label for="f-site2">Не заповнюйте це поле</label>
+            <input type="text" id="f-site2" name="site2" tabindex="-1" autocomplete="off">
           </div>
 
           <fieldset class="fset">
@@ -128,6 +140,7 @@
         <h2 class="side__title" id="pv-h">Ваше повідомлення</h2>
         <div class="preview" id="preview"></div>
         <div class="side__act">
+          <button type="button" class="btn btn--sky" id="btn-send" hidden>Надіслати заявку</button>
           <a class="btn btn--sky" id="btn-tg" href="https://t.me/" target="_blank" rel="noopener" hidden>Надіслати в Telegram</a>
           <button type="button" class="btn btn--line copy" id="btn-copy" aria-label="Скопіювати текст"><span class="copy__idle" aria-hidden="true">Скопіювати текст</span><span class="copy__ok" aria-hidden="true">Скопійовано</span></button>
         </div>
@@ -165,9 +178,9 @@
   </div>
 </footer>
 
-<script src="config.js"></script>
-<script src="bryf.js?v=1227"></script>
-<script src="fx.js?v=1227"></script>
-<script src="analytics.js"></script>
+<script src="config.js?v=1228"></script>
+<script src="bryf.js?v=1228"></script>
+<script src="fx.js?v=1228"></script>
+<script src="analytics.js?v=1228"></script>
 </body>
 </html>

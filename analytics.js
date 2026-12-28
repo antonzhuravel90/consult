@@ -70,6 +70,16 @@
     else if (/\.pdf$/.test(href)) track("report_open");
   });
 
+  /* Перша дія в калькуляторі й формі: один раз за відкриття сторінки, без самих значень */
+  function once(sel, name) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    el.addEventListener("input", function () { track(name); }, { once: true });
+  }
+  once(".calc", "calc_use");
+  once("#form", "brief_start");
+  document.addEventListener("lead-sent", function () { track("lead_sent"); });
+
   /* Вимкнення на сторінці «Конфіденційність»: кнопка перемикає лічильник і показує його стан */
   var toggle = document.getElementById("consent-again");
   var state = document.getElementById("consent-state");
